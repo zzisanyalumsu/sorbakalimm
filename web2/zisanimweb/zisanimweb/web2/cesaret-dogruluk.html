@@ -1,0 +1,509 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cesaret ve Doğruluk soruları — çiftler, arkadaşlar ve 18+ için. Oyun modu ile oynayın.">
+  <meta name="theme-color" content="#531553">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <title>Cesaret &amp; Doğruluk — Çift Soruları</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<div id="toast"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" role="navigation">
+  <div class="navbar-wrapper">
+    <a href="index.html" class="navbar-brand">
+      <span class="brand-heart">♥</span> Çift Soruları
+    </a>
+    <ul class="navbar-menu">
+      <li class="has-dropdown">
+        <a href="index.html">Anasayfa</a>
+        <div class="mega-dropdown">
+          <div class="dropdown-content">
+            <a href="ok-nok.html" class="mega-item"><span class="mega-icon">🤔</span>OK mu NOK mu</a>
+            <a href="kac-kizarsin.html" class="mega-item"><span class="mega-icon">😤</span>Kaç Kızarsın</a>
+            <a href="sevgiliye-sorular.html" class="mega-item"><span class="mega-icon">💕</span>Sevgiliye Sorular</a>
+          </div>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="genel-kultur.html">Genel Kültür</a>
+        <div class="mega-dropdown">
+          <div class="dropdown-content">
+            <a href="genel-kultur.html#turkiye-cat" class="mega-item"><span class="mega-icon">🇹🇷</span>Türkiye</a>
+            <a href="genel-kultur.html#dunya-cat" class="mega-item"><span class="mega-icon">🌍</span>Dünya</a>
+            <a href="genel-kultur.html#tarih-cat" class="mega-item"><span class="mega-icon">📜</span>Tarih</a>
+            <a href="genel-kultur.html#spor-cat" class="mega-item"><span class="mega-icon">⚽</span>Spor</a>
+            <a href="genel-kultur.html#cografya-cat" class="mega-item"><span class="mega-icon">🗺️</span>Coğrafya</a>
+            <a href="genel-kultur.html#bilim-cat" class="mega-item"><span class="mega-icon">🔬</span>Bilim</a>
+            <a href="genel-kultur.html#sanat-cat" class="mega-item"><span class="mega-icon">🎨</span>Sanat</a>
+          </div>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="cesaret-dogruluk.html" class="active">Cesaret &amp; Doğruluk</a>
+        <div class="mega-dropdown">
+          <div class="dropdown-content">
+            <a href="#dogruluk-50" class="mega-item"><span class="mega-icon">💬</span>50 Doğruluk</a>
+            <a href="#cesaret-50" class="mega-item"><span class="mega-icon">⚡</span>50 Cesaret</a>
+            <a href="#ciftler-dogruluk" class="mega-item"><span class="mega-icon">💑</span>Çiftler - Doğruluk</a>
+            <a href="#ciftler-cesaret" class="mega-item"><span class="mega-icon">💑</span>Çiftler - Cesaret</a>
+            <a href="#cesur-dogruluk" class="mega-item"><span class="mega-icon">🔥</span>Daha Cesur - Doğruluk</a>
+            <a href="#cesur-cesaret" class="mega-item"><span class="mega-icon">🔥</span>Daha Cesur - Cesaret</a>
+            <a href="#yetiskin-dogruluk" class="mega-item"><span class="mega-icon">🔞</span>18+ Doğruluk</a>
+            <a href="#yetiskin-cesaret" class="mega-item"><span class="mega-icon">🔞</span>18+ Cesaret</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <div class="navbar-right">
+      <button id="theme-toggle">☀️ Aydınlık</button>
+      <button class="mobile-toggle" aria-label="Menü">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-simple">
+  <div class="container">
+    <div class="hero-text">
+      <h1>Cesaret <span class="accent">&amp; Doğruluk</span></h1>
+      <p class="hero-subtitle">Klasik oyun, premium sorular. Cesaret mi seçiyorsun, doğruluk mu? 30 saniyelik geri sayım ile dare soruları için meydan oku.</p>
+    </div>
+    <!-- SVG: İki figür karşılıklı, ortada alev + kart sembolleri -->
+    <svg class="page-scene" viewBox="0 0 220 210" fill="none" aria-hidden="true">
+      <ellipse cx="110" cy="120" rx="95" ry="80" fill="rgba(83,21,83,.1)"/>
+      <!-- Flame glow -->
+      <circle cx="110" cy="105" r="28" fill="rgba(83,21,83,.2)"/>
+      <!-- Flame body -->
+      <path d="M110 68 Q121 82 124 100 Q124 116 110 122 Q96 116 96 100 Q99 82 110 68 Z" fill="rgba(155,77,155,.42)"/>
+      <path d="M110 78 Q118 90 120 104 Q120 114 110 118 Q100 114 100 104 Q102 90 110 78 Z" fill="rgba(216,191,216,.5)"/>
+      <path d="M108 90 Q112 97 111 108" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- Left figure (truth — thoughtful) -->
+      <path d="M20 74 Q20 52 44 50 Q68 52 68 74" fill="#1a0a1a"/>
+      <path d="M21 76 Q17 98 19 116" stroke="#1a0a1a" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <circle cx="44" cy="79" r="21" fill="#eddded"/>
+      <ellipse cx="38" cy="80" rx="2.5" ry="2.5" fill="#1a0a1a"/>
+      <ellipse cx="50" cy="80" rx="2.5" ry="2.5" fill="#1a0a1a"/>
+      <path d="M38 89 Q44 84 50 89" stroke="#1a0a1a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <!-- Hand on chin -->
+      <path d="M63 100 Q70 88 68 76" stroke="#742174" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <circle cx="68" cy="74" r="8" fill="#eddded"/>
+      <path d="M22 100 Q24 91 44 91 Q64 91 66 100 L70 162 L18 162 Z" fill="#742174"/>
+      <!-- Right figure (dare — confident, fist up) -->
+      <path d="M152 72 Q152 48 176 46 Q200 48 200 72" fill="#0e050e"/>
+      <circle cx="176" cy="78" r="22" fill="#f2e2f2"/>
+      <ellipse cx="169" cy="79" rx="2.8" ry="2.8" fill="#0e050e"/>
+      <ellipse cx="183" cy="79" rx="2.8" ry="2.8" fill="#0e050e"/>
+      <path d="M169 89 Q176 97 183 89" stroke="#0e050e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="163" cy="87" rx="5" ry="3.5" fill="rgba(255,110,110,.28)"/>
+      <ellipse cx="189" cy="87" rx="5" ry="3.5" fill="rgba(255,110,110,.28)"/>
+      <!-- Raised fist -->
+      <path d="M152 98 Q145 84 143 70" stroke="#531553" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <circle cx="143" cy="68" r="11" fill="#f2e2f2"/>
+      <path d="M154 98 Q156 88 176 88 Q196 88 198 98 L202 162 L150 162 Z" fill="#531553"/>
+      <!-- Card suit decorations -->
+      <text x="92" y="90" font-size="13" fill="rgba(216,191,216,.3)">♦</text>
+      <text x="122" y="118" font-size="11" fill="rgba(155,77,155,.35)">♠</text>
+      <text x="88" y="122" font-size="10" fill="rgba(216,191,216,.25)">♥</text>
+      <text x="204" y="72" font-size="17" fill="rgba(216,191,216,.3)" font-weight="bold">!</text>
+      <text x="207" y="88" font-size="11" fill="rgba(155,77,155,.28)" font-weight="bold">!</text>
+      <!-- Ground -->
+      <ellipse cx="110" cy="168" rx="88" ry="10" fill="rgba(83,21,83,.2)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- CATEGORY TABS + OYUN MODU -->
+<section class="section-sm">
+  <div class="container">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1.75rem">
+      <div class="cat-tabs" style="margin-bottom:0;border-bottom:none;padding-bottom:0;flex:1">
+        <button class="cat-tab active" data-target="all">Tümü</button>
+        <button class="cat-tab" data-target="dogruluk-50">💬 50 Doğruluk</button>
+        <button class="cat-tab" data-target="cesaret-50">⚡ 50 Cesaret</button>
+        <button class="cat-tab" data-target="ciftler-dogruluk">💑 Çiftler D.</button>
+        <button class="cat-tab" data-target="ciftler-cesaret">💑 Çiftler C.</button>
+        <button class="cat-tab" data-target="arkadas-dogruluk">👥 Arkadaş D.</button>
+        <button class="cat-tab" data-target="arkadas-cesaret">👥 Arkadaş C.</button>
+        <button class="cat-tab" data-target="cesur-dogruluk">🔥 Cesur D.</button>
+        <button class="cat-tab" data-target="cesur-cesaret">🔥 Cesur C.</button>
+        <button class="cat-tab" data-target="yetiskin-dogruluk">🔞 18+ D.</button>
+        <button class="cat-tab" data-target="yetiskin-cesaret">🔞 18+ C.</button>
+      </div>
+      <button class="btn-game btn-game-mode" data-game-mode="all" style="flex-shrink:0;margin-top:.15rem">🃏 Oyun Modu</button>
+    </div>
+
+    <!-- SORULAR -->
+    <div id="questions">
+
+      <!-- 50 DOĞRULUK -->
+      <div class="question-category truth-category" id="dogruluk-50">
+        <div class="cat-section-header">
+          <h2>💬 50 Doğruluk Sorusu</h2>
+          <button class="btn-game" data-game-mode="dogruluk-50">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Şimdiye kadar söylediğin en büyük yalan neydi?</span></div>
+          <div class="question-item"><span class="question-text">Kimseye söylemediğin bir sırrın var mı?</span></div>
+          <div class="question-item"><span class="question-text">Hayatında en çok utandığın an neydi?</span></div>
+          <div class="question-item"><span class="question-text">Birine gizlice aşık oldun mu?</span></div>
+          <div class="question-item"><span class="question-text">En büyük korkun ne?</span></div>
+          <div class="question-item"><span class="question-text">Kendinde en sevmediğin özellik hangisi?</span></div>
+          <div class="question-item"><span class="question-text">Hiç birini kıskançlıktan stalkladın mı?</span></div>
+          <div class="question-item"><span class="question-text">Hayatında pişman olduğun bir karar ne?</span></div>
+          <div class="question-item"><span class="question-text">Şu an biriyle birlikte olmak ister miydin?</span></div>
+          <div class="question-item"><span class="question-text">En son ne zaman ağladın?</span></div>
+          <div class="question-item"><span class="question-text">Kimsenin bilmediği bir hayalin ne?</span></div>
+          <div class="question-item"><span class="question-text">Daha önce birini bilerek kırdın mı?</span></div>
+          <div class="question-item"><span class="question-text">En saçma takıntın ne?</span></div>
+          <div class="question-item"><span class="question-text">Birine mesaj atıp sonra sildiğin oldu mu?</span></div>
+          <div class="question-item"><span class="question-text">Kendini en çok ne zaman yalnız hissettin?</span></div>
+          <div class="question-item"><span class="question-text">En sevmediğin huyun ne?</span></div>
+          <div class="question-item"><span class="question-text">Hiç kopya çektin mi?</span></div>
+          <div class="question-item"><span class="question-text">Sana göre en çekici özellik ne?</span></div>
+          <div class="question-item"><span class="question-text">Şu ana kadar aldığın en kötü hediye neydi?</span></div>
+          <div class="question-item"><span class="question-text">Ailenden gizlediğin bir şey var mı?</span></div>
+          <div class="question-item"><span class="question-text">Birine karşı hâlâ duyguların var mı?</span></div>
+          <div class="question-item"><span class="question-text">En büyük hayal kırıklığın neydi?</span></div>
+          <div class="question-item"><span class="question-text">Kendinle ilgili değiştirmek istediğin bir şey ne?</span></div>
+          <div class="question-item"><span class="question-text">Hiç bir arkadaşını kıskandın mı?</span></div>
+          <div class="question-item"><span class="question-text">En son kime yalan söyledin?</span></div>
+          <div class="question-item"><span class="question-text">Gizlice baktığın birinin profili var mı?</span></div>
+          <div class="question-item"><span class="question-text">En garip rüyan neydi?</span></div>
+          <div class="question-item"><span class="question-text">Para mı aşk mı?</span></div>
+          <div class="question-item"><span class="question-text">Hayatında "keşke" dediğin bir an?</span></div>
+          <div class="question-item"><span class="question-text">En sevdiğin ama söylemekten utandığın şarkı?</span></div>
+          <div class="question-item"><span class="question-text">Hiç birini kullanmış gibi hissettin mi?</span></div>
+          <div class="question-item"><span class="question-text">En kötü alışkanlığın ne?</span></div>
+          <div class="question-item"><span class="question-text">Kendinle gurur duyduğun bir şey?</span></div>
+          <div class="question-item"><span class="question-text">Hiç birine bilerek soğuk davrandın mı?</span></div>
+          <div class="question-item"><span class="question-text">En çok kimi özlüyorsun?</span></div>
+          <div class="question-item"><span class="question-text">Aşk için en saçma yaptığın şey neydi?</span></div>
+          <div class="question-item"><span class="question-text">Kırıldığın halde söylemediğin biri var mı?</span></div>
+          <div class="question-item"><span class="question-text">Hayatında en çok güldüğün an neydi?</span></div>
+          <div class="question-item"><span class="question-text">Hiç biri seni yanlış anladı mı?</span></div>
+          <div class="question-item"><span class="question-text">En son ne için utandın?</span></div>
+          <div class="question-item"><span class="question-text">Kendini en güvensiz hissettiğin konu ne?</span></div>
+          <div class="question-item"><span class="question-text">En sevdiğin ama itiraf edemediğin yemek?</span></div>
+          <div class="question-item"><span class="question-text">Birine karşı hâlâ kızgın mısın?</span></div>
+          <div class="question-item"><span class="question-text">En çok korktuğun gelecek senaryosu ne?</span></div>
+          <div class="question-item"><span class="question-text">Gizlice dinlediğin biri var mı?</span></div>
+          <div class="question-item"><span class="question-text">Hiç "ben farklıyım" diye düşündün mü?</span></div>
+          <div class="question-item"><span class="question-text">Kendine en son ne zaman haksızlık ettin?</span></div>
+          <div class="question-item"><span class="question-text">Hayatındaki en büyük şansın ne?</span></div>
+          <div class="question-item"><span class="question-text">Bir gün her şeyi bırakıp gitmek ister miydin?</span></div>
+          <div class="question-item"><span class="question-text">Şu an kalbini kıran biri var mı?</span></div>
+        </div>
+      </div>
+
+      <!-- 50 CESARET -->
+      <div class="question-category dare-category" id="cesaret-50">
+        <div class="cat-section-header">
+          <h2>⚡ 50 Cesaret Sorusu</h2>
+          <button class="btn-game" data-game-mode="cesaret-50">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Telefonundaki son mesajı sesli oku.</span></div>
+          <div class="question-item"><span class="question-text">10 saniye boyunca garip bir ses çıkar.</span></div>
+          <div class="question-item"><span class="question-text">En sevmediğin şarkıyı mırıldan.</span></div>
+          <div class="question-item"><span class="question-text">Odadaki birine iltifat et.</span></div>
+          <div class="question-item"><span class="question-text">1 dakika boyunca gülümsemeden dur.</span></div>
+          <div class="question-item"><span class="question-text">Son çektiğin fotoğrafı göster.</span></div>
+          <div class="question-item"><span class="question-text">Bir hayvan taklidi yap.</span></div>
+          <div class="question-item"><span class="question-text">Rastgele birine emoji gönder.</span></div>
+          <div class="question-item"><span class="question-text">En komik yüz ifadenle foto çek.</span></div>
+          <div class="question-item"><span class="question-text">10 mekik yap.</span></div>
+          <div class="question-item"><span class="question-text">Bir şarkıyı yanlış sözlerle söyle.</span></div>
+          <div class="question-item"><span class="question-text">En sevdiğin kişiye kalp at.</span></div>
+          <div class="question-item"><span class="question-text">Birine "seni seviyorum" de (arkadaşça olabilir).</span></div>
+          <div class="question-item"><span class="question-text">30 saniye boyunca aynaya bak.</span></div>
+          <div class="question-item"><span class="question-text">En saçma dans figürünü yap.</span></div>
+          <div class="question-item"><span class="question-text">Telefonunda en çok kullandığın uygulamayı göster.</span></div>
+          <div class="question-item"><span class="question-text">Gözlerini kapat ve 10'a kadar say.</span></div>
+          <div class="question-item"><span class="question-text">Bir nesneyle kısa bir reklam yap.</span></div>
+          <div class="question-item"><span class="question-text">Dilini çıkar ve 5 saniye tut.</span></div>
+          <div class="question-item"><span class="question-text">Bir fıkra anlat.</span></div>
+          <div class="question-item"><span class="question-text">Son aradığın kişiyi söyle.</span></div>
+          <div class="question-item"><span class="question-text">En komik taklidini yap.</span></div>
+          <div class="question-item"><span class="question-text">1 dakika boyunca robot gibi konuş.</span></div>
+          <div class="question-item"><span class="question-text">Birine lakap tak.</span></div>
+          <div class="question-item"><span class="question-text">Telefonundaki en eski fotoğrafı göster.</span></div>
+          <div class="question-item"><span class="question-text">Bir hayalini yüksek sesle söyle.</span></div>
+          <div class="question-item"><span class="question-text">5 şınav çek.</span></div>
+          <div class="question-item"><span class="question-text">En sevdiğin filmi yanlış özetle.</span></div>
+          <div class="question-item"><span class="question-text">Birine teşekkür mesajı at.</span></div>
+          <div class="question-item"><span class="question-text">30 saniye boyunca tek ayak üstünde dur.</span></div>
+          <div class="question-item"><span class="question-text">Rastgele bir kelimeyle cümle kur.</span></div>
+          <div class="question-item"><span class="question-text">En sevdiğin şarkıyı söyle (kısaca).</span></div>
+          <div class="question-item"><span class="question-text">Komik bir hikâye uydur.</span></div>
+          <div class="question-item"><span class="question-text">En sevmediğin sebzeyi öv.</span></div>
+          <div class="question-item"><span class="question-text">Telefon zil sesini değiştir.</span></div>
+          <div class="question-item"><span class="question-text">Aynada kendine iltifat et.</span></div>
+          <div class="question-item"><span class="question-text">Birine selam gönder (sesli/video).</span></div>
+          <div class="question-item"><span class="question-text">10 saniye boyunca alkışla.</span></div>
+          <div class="question-item"><span class="question-text">En garip yeteneğini göster.</span></div>
+          <div class="question-item"><span class="question-text">Gözlerin kapalı bir şey çiz.</span></div>
+          <div class="question-item"><span class="question-text">1 dakika boyunca yavaş konuş.</span></div>
+          <div class="question-item"><span class="question-text">Bir nesneyle sohbet et.</span></div>
+          <div class="question-item"><span class="question-text">Komik bir poz ver.</span></div>
+          <div class="question-item"><span class="question-text">Telefonunda en son dinlediğin şarkıyı söyle.</span></div>
+          <div class="question-item"><span class="question-text">3 olumlu özelliğini say.</span></div>
+          <div class="question-item"><span class="question-text">Bir film repliğini dramatik söyle.</span></div>
+          <div class="question-item"><span class="question-text">10 saniye boyunca fısılda.</span></div>
+          <div class="question-item"><span class="question-text">Birine tatlı bir mesaj at.</span></div>
+          <div class="question-item"><span class="question-text">En sevdiğin emojiyi kullanarak cümle kur.</span></div>
+          <div class="question-item"><span class="question-text">"Ben harikâyım" diye bağır!</span></div>
+        </div>
+      </div>
+
+      <!-- ÇİFTLER DOĞRULUK -->
+      <div class="question-category truth-category" id="ciftler-dogruluk">
+        <div class="cat-section-header">
+          <h2>💑 Çiftler İçin - Doğruluk</h2>
+          <button class="btn-game" data-game-mode="ciftler-dogruluk">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Partnerinde ilk ne dikkatini çekti?</span></div>
+          <div class="question-item"><span class="question-text">Onun seni en mutlu eden özelliği ne?</span></div>
+          <div class="question-item"><span class="question-text">Birlikte yaşadığın en güzel an?</span></div>
+          <div class="question-item"><span class="question-text">Kıskandığın bir an oldu mu?</span></div>
+          <div class="question-item"><span class="question-text">Onunla ilgili değiştirmek istediğin bir şey?</span></div>
+          <div class="question-item"><span class="question-text">Onu ne zaman daha çok sevdin?</span></div>
+          <div class="question-item"><span class="question-text">En romantik hayalin ne?</span></div>
+          <div class="question-item"><span class="question-text">Tartışmalarda sen mi o mu daha inatçı?</span></div>
+          <div class="question-item"><span class="question-text">Ona ilk aşık olduğun an?</span></div>
+          <div class="question-item"><span class="question-text">Onunla yaşlanmak ister misin?</span></div>
+        </div>
+      </div>
+
+      <!-- ÇİFTLER CESARET -->
+      <div class="question-category dare-category" id="ciftler-cesaret">
+        <div class="cat-section-header">
+          <h2>💑 Çiftler İçin - Cesaret</h2>
+          <button class="btn-game" data-game-mode="ciftler-cesaret">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Partnerine sarıl.</span></div>
+          <div class="question-item"><span class="question-text">Gözlerine bakarak gülümse.</span></div>
+          <div class="question-item"><span class="question-text">Ona bir iltifat et.</span></div>
+          <div class="question-item"><span class="question-text">Elini 10 saniye tut.</span></div>
+          <div class="question-item"><span class="question-text">Küçük bir teşekkür et.</span></div>
+          <div class="question-item"><span class="question-text">Birlikte fotoğraf pozu verin.</span></div>
+          <div class="question-item"><span class="question-text">Partnerinin kulağına tatlı bir şey söyle.</span></div>
+          <div class="question-item"><span class="question-text">Yanaklarından öp.</span></div>
+          <div class="question-item"><span class="question-text">"Seni seçiyorum" de.</span></div>
+          <div class="question-item"><span class="question-text">Birlikte kahkaha atın.</span></div>
+        </div>
+      </div>
+
+      <!-- ARKADAŞ DOĞRULUK -->
+      <div class="question-category truth-category" id="arkadas-dogruluk">
+        <div class="cat-section-header">
+          <h2>👥 Arkadaş Ortamı - Doğruluk</h2>
+          <button class="btn-game" data-game-mode="arkadas-dogruluk">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Gruptaki en komik kişi kim?</span></div>
+          <div class="question-item"><span class="question-text">En saçma korkun ne?</span></div>
+          <div class="question-item"><span class="question-text">En çok kullandığın emoji hangisi?</span></div>
+          <div class="question-item"><span class="question-text">En son neye çok güldün?</span></div>
+          <div class="question-item"><span class="question-text">Gizli yeteneğin var mı?</span></div>
+          <div class="question-item"><span class="question-text">En sevdiğin dizi ne?</span></div>
+          <div class="question-item"><span class="question-text">Hiç yanlış anlaşılma yaşadın mı?</span></div>
+          <div class="question-item"><span class="question-text">En sevmediğin alışkanlık?</span></div>
+          <div class="question-item"><span class="question-text">Çocukken olmak istediğin meslek?</span></div>
+          <div class="question-item"><span class="question-text">En çok kiminle vakit geçirmeyi seviyorsun?</span></div>
+        </div>
+      </div>
+
+      <!-- ARKADAŞ CESARET -->
+      <div class="question-category dare-category" id="arkadas-cesaret">
+        <div class="cat-section-header">
+          <h2>👥 Arkadaş Ortamı - Cesaret</h2>
+          <button class="btn-game" data-game-mode="arkadas-cesaret">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Komik bir ses çıkar.</span></div>
+          <div class="question-item"><span class="question-text">Bir arkadaşına iltifat et.</span></div>
+          <div class="question-item"><span class="question-text">10 saniye boyunca alkışla.</span></div>
+          <div class="question-item"><span class="question-text">Saçma bir dans yap.</span></div>
+          <div class="question-item"><span class="question-text">En sevdiğin emojiyi taklit et.</span></div>
+          <div class="question-item"><span class="question-text">Bir fıkra anlat.</span></div>
+          <div class="question-item"><span class="question-text">En komik yüzünü yap.</span></div>
+          <div class="question-item"><span class="question-text">Hayali bir reklam çek.</span></div>
+          <div class="question-item"><span class="question-text">Bir hayvan taklidi yap.</span></div>
+          <div class="question-item"><span class="question-text">Gruptan birini seçip gülümse.</span></div>
+        </div>
+      </div>
+
+      <!-- CESUR DOĞRULUK -->
+      <div class="question-category truth-category" id="cesur-dogruluk">
+        <div class="cat-section-header">
+          <h2>🔥 Daha Cesur - Doğruluk</h2>
+          <button class="btn-game" data-game-mode="cesur-dogruluk">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">En son kime bakarken yakalandın?</span></div>
+          <div class="question-item"><span class="question-text">Birini sarfı dikkat çekmek için yaptığın bir şey?</span></div>
+          <div class="question-item"><span class="question-text">Hiç "yanlış zamanda doğru kişi" dediğin oldu mu?</span></div>
+          <div class="question-item"><span class="question-text">En çok hoşlandığın fiziksel özellik ne?</span></div>
+          <div class="question-item"><span class="question-text">Birine bilerek umut verdiğin oldu mu?</span></div>
+          <div class="question-item"><span class="question-text">Flört ederken yaptığın en cesur hareket neydi?</span></div>
+          <div class="question-item"><span class="question-text">En çok kimle yalnız kalmak isterdin?</span></div>
+          <div class="question-item"><span class="question-text">Hiç "keşke bunu yapmasaydım" dediğin bir flört anı?</span></div>
+          <div class="question-item"><span class="question-text">Sosyal medyada gizlice takip ettiğin biri var mı?</span></div>
+          <div class="question-item"><span class="question-text">Aşk mı tutku mu?</span></div>
+        </div>
+      </div>
+
+      <!-- CESUR CESARET -->
+      <div class="question-category dare-category" id="cesur-cesaret">
+        <div class="cat-section-header">
+          <h2>🔥 Daha Cesur - Cesaret</h2>
+          <button class="btn-game" data-game-mode="cesur-cesaret">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Odadaki birine bakıp gülümse.</span></div>
+          <div class="question-item"><span class="question-text">Telefonundan bir flört emojisi gönder.</span></div>
+          <div class="question-item"><span class="question-text">En çekici ses tonunla bir cümle kur.</span></div>
+          <div class="question-item"><span class="question-text">10 saniye göz teması kur.</span></div>
+          <div class="question-item"><span class="question-text">Birine iltifat et.</span></div>
+          <div class="question-item"><span class="question-text">Kısa bir dans figürü yap.</span></div>
+          <div class="question-item"><span class="question-text">En son hoşlandığın kişiyi söyle (isim vermeden).</span></div>
+          <div class="question-item"><span class="question-text">Birine kalp emojisi at.</span></div>
+          <div class="question-item"><span class="question-text">"Ben çekiciyim" de.</span></div>
+          <div class="question-item"><span class="question-text">Komik ama cesur bir poz ver.</span></div>
+        </div>
+      </div>
+
+      <!-- 18+ DOĞRULUK -->
+      <div class="question-category truth-category" id="yetiskin-dogruluk">
+        <div class="cat-section-header">
+          <h2>🔞 18+ Versiyon - Doğruluk</h2>
+          <button class="btn-game" data-game-mode="yetiskin-dogruluk">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">İlk öpüşmeni hatırlıyor musun?</span></div>
+          <div class="question-item"><span class="question-text">En çok hoşlandığın vücut bölgesi ne?</span></div>
+          <div class="question-item"><span class="question-text">Hiç tek taraflı bir ilişki yaşadın mı?</span></div>
+          <div class="question-item"><span class="question-text">En cesur fantezin ne?</span></div>
+          <div class="question-item"><span class="question-text">Aşk mı fiziksel çekim mi daha önemli?</span></div>
+          <div class="question-item"><span class="question-text">Bir gecelik aşk hakkında ne düşünüyorsun?</span></div>
+          <div class="question-item"><span class="question-text">En çekici bulduğun davranış ne?</span></div>
+          <div class="question-item"><span class="question-text">Hiç yanlış kişiye aşık oldun mu?</span></div>
+          <div class="question-item"><span class="question-text">Flörtte sınırların neler?</span></div>
+          <div class="question-item"><span class="question-text">Kıskanç mısın?</span></div>
+        </div>
+      </div>
+
+      <!-- 18+ CESARET -->
+      <div class="question-category dare-category" id="yetiskin-cesaret">
+        <div class="cat-section-header">
+          <h2>🔞 18+ Versiyon - Cesaret</h2>
+          <button class="btn-game" data-game-mode="yetiskin-cesaret">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Kulağına fısıldar gibi bir cümle söyle.</span></div>
+          <div class="question-item"><span class="question-text">Telefonunda en son attığın kalp emojisini göster.</span></div>
+          <div class="question-item"><span class="question-text">En çekici bakışını yap.</span></div>
+          <div class="question-item"><span class="question-text">10 saniye sessizce gülümse.</span></div>
+          <div class="question-item"><span class="question-text">"Bugün çok çekiciyim" de.</span></div>
+          <div class="question-item"><span class="question-text">Hayali birine flört et.</span></div>
+          <div class="question-item"><span class="question-text">En yavaş hareketinle yürümeyi dene.</span></div>
+          <div class="question-item"><span class="question-text">Birine gizemli bir iltifat et.</span></div>
+          <div class="question-item"><span class="question-text">Ses tonunu değiştirerek konuş.</span></div>
+          <div class="question-item"><span class="question-text">Küçük bir flört cümlesi kur.</span></div>
+        </div>
+      </div>
+
+    </div><!-- /questions -->
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="simple-footer">
+  <div class="container">
+    <div class="footer-logo">♥ Çift Soruları</div>
+    <p>Klasik oyun, premium sorular — Cesaret mi, Doğruluk mu?</p>
+    <div class="footer-links">
+      <a href="index.html">Anasayfa</a>
+      <a href="genel-kultur.html">Genel Kültür</a>
+    </div>
+    <p class="copyright">&copy; 2026 Çift Soruları</p>
+  </div>
+</footer>
+
+<!-- FLOATING ELEMENTS -->
+<button id="back-to-top" aria-label="Yukarı">↑</button>
+<button id="random-fab" aria-label="Rastgele Soru" style="position:fixed">
+  <span>🎲</span><span class="fab-label">Rastgele</span>
+</button>
+<button id="fav-fab" aria-label="Favorilerim" style="position:fixed">
+  ❤️<span class="fav-badge" style="display:none">0</span>
+</button>
+<div id="favs-panel"></div>
+
+<!-- GAME MODE MODAL -->
+<div id="game-mode-overlay" role="dialog" aria-modal="true">
+  <div id="game-mode-card">
+    <div class="gm-header">
+      <span class="gm-type question" id="gm-type">❓ Soru</span>
+      <button class="gm-close" id="gm-close" aria-label="Kapat">✕</button>
+    </div>
+    <div class="gm-cat" id="gm-cat-name">Tüm Sorular</div>
+    <div class="gm-progress"><div class="gm-progress-fill" id="gm-progress-fill" style="width:0%"></div></div>
+    <div class="gm-question entering" id="gm-question">Yükleniyor...</div>
+    <div class="gm-footer">
+      <button class="gm-nav" id="gm-prev" aria-label="Önceki">←</button>
+      <select class="gm-cat-sel" id="gm-cat-select">
+        <option value="all">Tüm Sorular</option>
+        <option value="dogruluk-50">💬 50 Doğruluk</option>
+        <option value="cesaret-50">⚡ 50 Cesaret</option>
+        <option value="ciftler-dogruluk">💑 Çiftler Doğruluk</option>
+        <option value="ciftler-cesaret">💑 Çiftler Cesaret</option>
+        <option value="arkadas-dogruluk">👥 Arkadaş Doğruluk</option>
+        <option value="arkadas-cesaret">👥 Arkadaş Cesaret</option>
+        <option value="cesur-dogruluk">🔥 Cesur Doğruluk</option>
+        <option value="cesur-cesaret">🔥 Cesur Cesaret</option>
+        <option value="yetiskin-dogruluk">🔞 18+ Doğruluk</option>
+        <option value="yetiskin-cesaret">🔞 18+ Cesaret</option>
+      </select>
+      <button class="gm-next" id="gm-next">Sonraki →</button>
+      <button class="gm-shuffle" id="gm-shuffle" aria-label="Karıştır">🔀</button>
+    </div>
+    <div class="gm-counter" id="gm-counter" style="text-align:center;margin-top:.75rem">1 / —</div>
+  </div>
+</div>
+
+<!-- RANDOM MODAL -->
+<div id="random-modal-overlay" role="dialog" aria-modal="true">
+  <div id="random-modal">
+    <div class="modal-header">
+      <span class="modal-title">🎲 Rastgele Soru</span>
+      <button class="modal-close" id="rm-close" aria-label="Kapat">✕</button>
+    </div>
+    <div class="modal-category-badge" id="rm-category">—</div>
+    <div class="modal-question-text" id="rm-question-text">...</div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-next" id="rm-next">🎲 Yeni Soru</button>
+      <button class="modal-btn modal-btn-copy" id="rm-copy">📋 Kopyala</button>
+      <button class="modal-btn modal-btn-whatsapp" id="rm-whatsapp">💬 WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

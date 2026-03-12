@@ -1,0 +1,387 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sevgilinizle premium sorular ve oyunlar — burç uyumu, aşk dili testi, 300+ soru.">
+  <meta name="theme-color" content="#531553">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <title>Çift Soruları — Birbirinizi Keşfedin</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<div id="toast"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" role="navigation">
+  <div class="navbar-wrapper">
+    <a href="index.html" class="navbar-brand">
+      <span class="brand-heart">♥</span> Çift Soruları
+    </a>
+    <ul class="navbar-menu">
+      <li class="has-dropdown">
+        <a href="index.html" class="active">Oyunlar</a>
+        <div class="mega-dropdown">
+          <div class="dropdown-content">
+            <a href="ok-nok.html" class="mega-item"><span class="mega-icon">🤔</span>OK mu NOK mu</a>
+            <a href="kac-kizarsin.html" class="mega-item"><span class="mega-icon">😤</span>Kaç Kızarsın</a>
+            <a href="sevgiliye-sorular.html" class="mega-item"><span class="mega-icon">💕</span>Sevgiliye Sorular</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="genel-kultur.html">Genel Kültür</a></li>
+      <li><a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a></li>
+    </ul>
+    <div class="navbar-right">
+      <button id="theme-toggle">☀️ Aydınlık</button>
+      <button class="mobile-toggle" aria-label="Menü">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO — Apple-style asymmetric -->
+<section class="hero">
+  <div class="container">
+
+    <!-- TEXT (left) -->
+    <div class="hero-text">
+      <span class="hero-eyebrow">♥ Çift Soruları</span>
+      <h1>Birbirinizi<br><span class="accent">Keşfedin.</span></h1>
+      <p class="hero-sub">Sevgilinizle eğlenceli sorular, testler ve oyunlarla unutulmaz anlar yaşayın. 300+ soru, birden fazla oyun modu.</p>
+      <div class="hero-cta">
+        <a href="ok-nok.html" class="btn btn-primary">🎮 Oynamaya Başla</a>
+        <a href="cesaret-dogruluk.html" class="btn btn-secondary">⚡ Cesaret &amp; Doğruluk</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>300+</strong><span>Soru</span></div>
+        <div class="hero-stat"><strong>8</strong><span>Kategori</span></div>
+        <div class="hero-stat"><strong>5</strong><span>Oyun Modu</span></div>
+        <div class="hero-stat"><strong>12×12</strong><span>Burç Uyumu</span></div>
+      </div>
+    </div>
+
+    <!-- SWING COUPLE SVG (right) -->
+    <div class="hero-figure">
+      <svg class="hero-scene" viewBox="0 0 340 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Ambient glow -->
+        <ellipse cx="170" cy="230" rx="150" ry="130" fill="rgba(83,21,83,.1)"/>
+
+        <!-- Beam at top (fixed) -->
+        <rect x="45" y="8" width="250" height="9" rx="4.5" fill="rgba(216,191,216,.18)"/>
+        <rect x="52" y="0" width="11" height="22" rx="4" fill="rgba(216,191,216,.12)"/>
+        <rect x="277" y="0" width="11" height="22" rx="4" fill="rgba(216,191,216,.12)"/>
+
+        <!-- SWINGING GROUP — pivots at midpoint between ropes (170, 13) -->
+        <g class="swing-group">
+          <!-- Ropes (dashed) -->
+          <line x1="110" y1="13" x2="110" y2="197" stroke="rgba(216,191,216,.55)" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <line x1="230" y1="13" x2="230" y2="197" stroke="rgba(216,191,216,.55)" stroke-width="2.5" stroke-dasharray="5 4"/>
+
+          <!-- Swing seat -->
+          <rect x="88" y="195" width="164" height="13" rx="6.5" fill="#531553"/>
+          <rect x="88" y="195" width="164" height="13" rx="6.5" stroke="rgba(216,191,216,.28)" stroke-width="1.5" fill="none"/>
+
+          <!-- GIRL (left figure) -->
+          <!-- Hair back -->
+          <path d="M97 146 Q97 118 121 116 Q145 118 145 146" fill="#1a0a1a"/>
+          <!-- Head -->
+          <circle cx="121" cy="148" r="23" fill="#eddded"/>
+          <!-- Hair side strand -->
+          <path d="M98 148 Q94 170 96 188" stroke="#1a0a1a" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <!-- Eyes -->
+          <ellipse cx="114" cy="149" rx="2.8" ry="3.2" fill="#1a0a1a"/>
+          <ellipse cx="128" cy="149" rx="2.8" ry="3.2" fill="#1a0a1a"/>
+          <!-- Eye shine -->
+          <circle cx="115.5" cy="147" r="1" fill="rgba(255,255,255,.78)"/>
+          <circle cx="129.5" cy="147" r="1" fill="rgba(255,255,255,.78)"/>
+          <!-- Smile -->
+          <path d="M114 157 Q121 164 128 157" stroke="#1a0a1a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <!-- Blush -->
+          <ellipse cx="109" cy="155" rx="5.5" ry="3.5" fill="rgba(255,110,110,.28)"/>
+          <ellipse cx="133" cy="155" rx="5.5" ry="3.5" fill="rgba(255,110,110,.28)"/>
+          <!-- Body / dress -->
+          <path d="M96 170 Q98 157 121 157 Q144 157 146 170 L150 208 L92 208 Z" fill="#742174"/>
+          <!-- Dress detail -->
+          <path d="M92 208 L96 195 L146 195 L150 208 Z" fill="#531553" opacity=".5"/>
+          <!-- Legs -->
+          <path d="M104 208 Q100 243 97 261" stroke="#9b4d9b" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M128 208 Q126 243 124 261" stroke="#9b4d9b" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <!-- Shoes -->
+          <ellipse cx="96" cy="263" rx="10.5" ry="5.5" fill="#3d0d3d"/>
+          <ellipse cx="123" cy="263" rx="10.5" ry="5.5" fill="#3d0d3d"/>
+
+          <!-- BOY (right figure) -->
+          <!-- Hair (short) -->
+          <path d="M192 140 Q192 110 219 108 Q246 110 246 140" fill="#0e050e"/>
+          <!-- Head -->
+          <circle cx="219" cy="144" r="26" fill="#f0e2f0"/>
+          <!-- Eyes -->
+          <ellipse cx="211" cy="146" rx="3" ry="3.5" fill="#0e050e"/>
+          <ellipse cx="227" cy="146" rx="3" ry="3.5" fill="#0e050e"/>
+          <circle cx="212.5" cy="144" r="1.2" fill="rgba(255,255,255,.72)"/>
+          <circle cx="228.5" cy="144" r="1.2" fill="rgba(255,255,255,.72)"/>
+          <!-- Smile -->
+          <path d="M210 155 Q219 163 228 155" stroke="#0e050e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <!-- Body -->
+          <path d="M192 172 Q194 156 219 156 Q244 156 246 172 L252 208 L186 208 Z" fill="#531553"/>
+          <!-- ARM wrapped around girl — key romantic detail -->
+          <path d="M192 168 Q168 163 146 170" stroke="#531553" stroke-width="13" stroke-linecap="round" fill="none"/>
+          <path d="M192 168 Q168 164 146 170" stroke="#742174" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <circle cx="145" cy="170" r="9" fill="#742174"/>
+          <!-- Legs -->
+          <path d="M206 208 Q202 244 199 263" stroke="#742174" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <path d="M231 208 Q232 244 234 263" stroke="#742174" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <!-- Shoes -->
+          <ellipse cx="198" cy="265" rx="11.5" ry="6" fill="#2d0a2d"/>
+          <ellipse cx="234" cy="265" rx="11.5" ry="6" fill="#2d0a2d"/>
+        </g>
+
+        <!-- FLOATING HEARTS (outside swing group, not swinging) -->
+        <text x="268" y="118" font-size="22" fill="rgba(216,191,216,.58)" class="fh1">♥</text>
+        <text x="52" y="162" font-size="15" fill="rgba(155,77,155,.45)" class="fh2">♥</text>
+        <text x="284" y="240" font-size="28" fill="rgba(116,33,116,.42)" class="fh3">♥</text>
+        <text x="38" y="268" font-size="11" fill="rgba(216,191,216,.27)" class="fh2">♥</text>
+
+        <!-- Stars -->
+        <text x="75" y="62" font-size="14" fill="rgba(216,191,216,.22)">✦</text>
+        <text x="270" y="58" font-size="10" fill="rgba(216,191,216,.17)">✦</text>
+        <text x="22" y="210" font-size="9" fill="rgba(216,191,216,.14)">●</text>
+        <text x="315" y="310" font-size="9" fill="rgba(216,191,216,.14)">●</text>
+
+        <!-- Ground shadow -->
+        <ellipse cx="170" cy="355" rx="110" ry="14" fill="rgba(83,21,83,.18)"/>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<!-- GAMES — Netflix-style cards -->
+<section class="section-sm">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Oyunlar</span>
+      <h2>Ne Oynamak İstiyorsun?</h2>
+    </div>
+
+    <!-- 3 portrait cards -->
+    <div class="game-cards">
+      <a href="ok-nok.html" class="game-card">
+        <div class="game-card-bg" style="background:linear-gradient(145deg,#3d0d40 0%,#531553 60%,#742174 100%)"></div>
+        <div class="game-card-deco">🤔</div>
+        <div class="game-card-content">
+          <div class="game-card-label">32 Soru</div>
+          <h3>OK mu NOK mu?</h3>
+          <p>Birbirinizin sınırlarını öğrenin. Anlaşır mısınız?</p>
+          <span class="game-card-cta">Oyna →</span>
+        </div>
+      </a>
+      <a href="kac-kizarsin.html" class="game-card">
+        <div class="game-card-bg" style="background:linear-gradient(145deg,#2d0a3d 0%,#4a1060 60%,#6b1a7a 100%)"></div>
+        <div class="game-card-deco">😤</div>
+        <div class="game-card-content">
+          <div class="game-card-label">15 Senaryo</div>
+          <h3>Kaç Kızarsın?</h3>
+          <p>1'den 10'a kızgınlık testi. Tepkileriniz uyuşuyor mu?</p>
+          <span class="game-card-cta">Oyna →</span>
+        </div>
+      </a>
+      <a href="sevgiliye-sorular.html" class="game-card">
+        <div class="game-card-bg" style="background:linear-gradient(145deg,#5a1060 0%,#742174 60%,#9b4d9b 100%)"></div>
+        <div class="game-card-deco">💕</div>
+        <div class="game-card-content">
+          <div class="game-card-label">30 Soru</div>
+          <h3>Sevgiliye Sorular</h3>
+          <p>Kalpten kalbe bağlanın. Birbirinizi ne kadar tanıyorsunuz?</p>
+          <span class="game-card-cta">Başla →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- 2 wide cards -->
+    <div class="game-cards-wide">
+      <a href="genel-kultur.html" class="game-card wide">
+        <div class="game-card-bg" style="background:linear-gradient(135deg,#1a1040 0%,#2a1858 60%,#3d1a6d 100%)"></div>
+        <div class="game-card-deco" style="font-size:4rem">🧠</div>
+        <div class="game-card-content">
+          <div class="game-card-label">130 Soru · 7 Kategori</div>
+          <h3>Genel Kültür Yarışması</h3>
+          <p>Kim daha bilgili? Türkiye, Dünya, Tarih, Spor ve daha fazlası.</p>
+          <span class="game-card-cta">Yarış →</span>
+        </div>
+      </a>
+      <a href="cesaret-dogruluk.html" class="game-card wide">
+        <div class="game-card-bg" style="background:linear-gradient(135deg,#400010 0%,#531553 60%,#742174 100%)"></div>
+        <div class="game-card-deco" style="font-size:4rem">⚡</div>
+        <div class="game-card-content">
+          <div class="game-card-label">180+ Soru · 10 Kategori</div>
+          <h3>Cesaret &amp; Doğruluk</h3>
+          <p>Klasik oyun — dürüst ol ya da cesur. 30 saniyelik geri sayım.</p>
+          <span class="game-card-cta">Oyna →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ZODIAC + LOVE LANGUAGE -->
+<section class="section">
+  <div class="container">
+    <div class="section-header center">
+      <span class="section-label">Testler</span>
+      <h2>Kendinizi Keşfedin</h2>
+      <p>Burç uyumu ve aşk dili — birbirinizi daha iyi anlayın</p>
+    </div>
+    <div class="bento bento-2">
+
+      <!-- ZODIAC -->
+      <div class="zodiac-section">
+        <span class="section-label" style="display:inline-block;margin-bottom:.6rem">✨ Burç Uyumu</span>
+        <h3 style="font-family:'Outfit',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;margin:.5rem 0 .3rem">İkiniz Ne Kadar Uyumlusunuz?</h3>
+        <p style="color:rgba(255,255,255,.42);font-size:.87rem">Burçlarınızı seçin, anında öğrenin</p>
+        <div class="zodiac-grid">
+          <select class="zodiac-select" id="zodiac-sel-1">
+            <option value="">Senin burcun</option>
+            <option value="koc">♈ Koç</option>
+            <option value="boga">♉ Boğa</option>
+            <option value="ikizler">♊ İkizler</option>
+            <option value="yengec">♋ Yengeç</option>
+            <option value="aslan">♌ Aslan</option>
+            <option value="basak">♍ Başak</option>
+            <option value="terazi">♎ Terazi</option>
+            <option value="akrep">♏ Akrep</option>
+            <option value="yay">♐ Yay</option>
+            <option value="oglak">♑ Oğlak</option>
+            <option value="kova">♒ Kova</option>
+            <option value="balik">♓ Balık</option>
+          </select>
+          <span class="zodiac-sep">♥</span>
+          <select class="zodiac-select" id="zodiac-sel-2">
+            <option value="">Partnerinin burcu</option>
+            <option value="koc">♈ Koç</option>
+            <option value="boga">♉ Boğa</option>
+            <option value="ikizler">♊ İkizler</option>
+            <option value="yengec">♋ Yengeç</option>
+            <option value="aslan">♌ Aslan</option>
+            <option value="basak">♍ Başak</option>
+            <option value="terazi">♎ Terazi</option>
+            <option value="akrep">♏ Akrep</option>
+            <option value="yay">♐ Yay</option>
+            <option value="oglak">♑ Oğlak</option>
+            <option value="kova">♒ Kova</option>
+            <option value="balik">♓ Balık</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="zodiac-btn" style="margin:0 auto">✨ Uyumu Hesapla</button>
+        <div class="zodiac-result" id="zodiac-result">
+          <span class="zodiac-score" id="zodiac-score">0%</span>
+          <div class="zodiac-hearts" id="zodiac-hearts"></div>
+          <div class="zodiac-lbl" id="zodiac-lbl"></div>
+          <p class="zodiac-desc" id="zodiac-desc"></p>
+        </div>
+      </div>
+
+      <!-- LOVE LANGUAGE QUIZ -->
+      <div class="quiz-section">
+        <span class="section-label" style="display:inline-block;margin-bottom:.6rem">💌 Test</span>
+        <h3 style="font-family:'Outfit',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;margin:.5rem 0 .3rem">Aşk Dili Testim</h3>
+        <p style="color:rgba(255,255,255,.42);font-size:.87rem;margin-bottom:1.2rem">5 soruda senin aşk dilini bulalım</p>
+        <div class="quiz-progress">
+          <div class="quiz-dot active"></div>
+          <div class="quiz-dot"></div>
+          <div class="quiz-dot"></div>
+          <div class="quiz-dot"></div>
+          <div class="quiz-dot"></div>
+        </div>
+        <div id="ll-quiz-wrap">
+          <div class="quiz-q" id="ll-question">Yükleniyor...</div>
+          <div class="quiz-options" id="ll-options"></div>
+        </div>
+        <div class="quiz-result" id="ll-result">
+          <span class="quiz-result-icon" id="ll-result-icon">💌</span>
+          <div class="quiz-result-title" id="ll-result-title"></div>
+          <p class="quiz-result-desc" id="ll-result-desc"></p>
+          <button class="quiz-restart">🔄 Tekrar dene</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="simple-footer">
+  <div class="container">
+    <div class="footer-logo">♥ Çift Soruları</div>
+    <p>Sevgilinizle keyifli vakit geçirin, birbirinizi keşfedin</p>
+    <div class="footer-links">
+      <a href="ok-nok.html">OK mu NOK mu</a>
+      <a href="kac-kizarsin.html">Kaç Kızarsın</a>
+      <a href="sevgiliye-sorular.html">Sevgiliye Sorular</a>
+      <a href="genel-kultur.html">Genel Kültür</a>
+      <a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a>
+    </div>
+    <p class="copyright">&copy; 2026 Çift Soruları</p>
+  </div>
+</footer>
+
+<!-- FLOATING ELEMENTS -->
+<button id="back-to-top" aria-label="Yukarı">↑</button>
+<button id="random-fab" aria-label="Rastgele Soru">
+  <span>🎲</span><span class="fab-label">Rastgele</span>
+</button>
+<button id="fav-fab" aria-label="Favorilerim">
+  ❤️<span class="fav-badge" style="display:none">0</span>
+</button>
+<div id="favs-panel"></div>
+
+<!-- GAME MODE MODAL -->
+<div id="game-mode-overlay" role="dialog" aria-modal="true" aria-label="Oyun Modu">
+  <div id="game-mode-card">
+    <div class="gm-header">
+      <span class="gm-type question" id="gm-type">❓ Soru</span>
+      <button class="gm-close" id="gm-close" aria-label="Kapat">✕</button>
+    </div>
+    <div class="gm-cat" id="gm-cat-name">Tüm Sorular</div>
+    <div class="gm-progress"><div class="gm-progress-fill" id="gm-progress-fill" style="width:0%"></div></div>
+    <div class="gm-question entering" id="gm-question">Yükleniyor...</div>
+    <div class="gm-footer">
+      <button class="gm-nav" id="gm-prev" aria-label="Önceki">←</button>
+      <select class="gm-cat-sel" id="gm-cat-select">
+        <option value="all">Tüm Sorular</option>
+      </select>
+      <button class="gm-next" id="gm-next">Sonraki →</button>
+      <button class="gm-shuffle" id="gm-shuffle" aria-label="Karıştır">🔀</button>
+    </div>
+    <div class="gm-counter" id="gm-counter">1 / —</div>
+  </div>
+</div>
+
+<!-- RANDOM MODAL -->
+<div id="random-modal-overlay" role="dialog" aria-modal="true">
+  <div id="random-modal">
+    <div class="modal-header">
+      <span class="modal-title">🎲 Rastgele Soru</span>
+      <button class="modal-close" id="rm-close" aria-label="Kapat">✕</button>
+    </div>
+    <div class="modal-category-badge" id="rm-category">—</div>
+    <div class="modal-question-text" id="rm-question-text">...</div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-next" id="rm-next">🎲 Yeni Soru</button>
+      <button class="modal-btn modal-btn-copy" id="rm-copy">📋 Kopyala</button>
+      <button class="modal-btn modal-btn-whatsapp" id="rm-whatsapp">💬 WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sevgiliye Sorular — 30 kalpten gelen soru ile birbirinizi daha iyi tanıyın.">
+  <meta name="theme-color" content="#531553">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Sevgiliye Sorular — Çift Soruları</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<div id="toast"></div>
+
+<nav class="navbar" role="navigation">
+  <div class="navbar-wrapper">
+    <a href="index.html" class="navbar-brand"><span class="brand-heart">♥</span> Çift Soruları</a>
+    <ul class="navbar-menu">
+      <li class="has-dropdown">
+        <a href="index.html">Oyunlar</a>
+        <div class="mega-dropdown"><div class="dropdown-content">
+          <a href="ok-nok.html" class="mega-item"><span class="mega-icon">🤔</span>OK mu NOK mu</a>
+          <a href="kac-kizarsin.html" class="mega-item"><span class="mega-icon">😤</span>Kaç Kızarsın</a>
+          <a href="sevgiliye-sorular.html" class="mega-item active"><span class="mega-icon">💕</span>Sevgiliye Sorular</a>
+        </div></div>
+      </li>
+      <li><a href="genel-kultur.html">Genel Kültür</a></li>
+      <li><a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a></li>
+    </ul>
+    <div class="navbar-right">
+      <button id="theme-toggle">☀️ Aydınlık</button>
+      <button class="mobile-toggle" aria-label="Menü"><span class="toggle-line"></span><span class="toggle-line"></span><span class="toggle-line"></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-simple">
+  <div class="container">
+    <div class="hero-text">
+      <h1>Sevgiliye <span class="accent">Sorular</span></h1>
+      <p class="hero-subtitle">30 soru ile kalpten kalbe bağlanın. Birbirinizi daha derin tanıyın, paylaşın ve keşfedin.</p>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem">
+        <button class="btn btn-primary btn-game-mode" data-game-mode="sevgiliye-sorular">🃏 Oyun Modunda Oyna</button>
+      </div>
+    </div>
+    <!-- SVG: Çift el ele — kalp yükselen bir sahne -->
+    <svg class="page-scene" viewBox="0 0 220 210" fill="none" aria-hidden="true">
+      <ellipse cx="110" cy="120" rx="95" ry="80" fill="rgba(83,21,83,.1)"/>
+      <!-- Left figure (girl) -->
+      <path d="M22 75 Q22 52 46 50 Q70 52 70 75" fill="#1a0a1a"/>
+      <circle cx="46" cy="80" r="21" fill="#eddded"/>
+      <path d="M23 75 Q19 96 21 114" stroke="#1a0a1a" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <ellipse cx="40" cy="80" rx="2.5" ry="3" fill="#1a0a1a"/>
+      <ellipse cx="52" cy="80" rx="2.5" ry="3" fill="#1a0a1a"/>
+      <path d="M40 90 Q46 97 52 90" stroke="#1a0a1a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="36" cy="87" rx="5" ry="3.5" fill="rgba(255,110,110,.28)"/>
+      <ellipse cx="56" cy="87" rx="5" ry="3.5" fill="rgba(255,110,110,.28)"/>
+      <path d="M24 102 Q26 93 46 93 Q66 93 68 102 L72 162 L20 162 Z" fill="#742174"/>
+      <!-- Right figure (boy) -->
+      <path d="M150 73 Q150 50 174 48 Q198 50 198 73" fill="#0e050e"/>
+      <circle cx="174" cy="78" r="23" fill="#f0e2f0"/>
+      <ellipse cx="167" cy="79" rx="2.8" ry="3.2" fill="#0e050e"/>
+      <ellipse cx="181" cy="79" rx="2.8" ry="3.2" fill="#0e050e"/>
+      <path d="M167 89 Q174 97 181 89" stroke="#0e050e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="162" cy="87" rx="5" ry="3.5" fill="rgba(255,110,110,.25)"/>
+      <ellipse cx="186" cy="87" rx="5" ry="3.5" fill="rgba(255,110,110,.25)"/>
+      <path d="M150 100 Q152 90 174 90 Q196 90 198 100 L202 162 L148 162 Z" fill="#531553"/>
+      <!-- Joined hands in center -->
+      <circle cx="88" cy="130" r="12" fill="#eaddea"/>
+      <circle cx="132" cy="130" r="13" fill="#f2e8f2"/>
+      <!-- Fingers connecting -->
+      <path d="M96 126 Q110 120 124 126" stroke="#ddc8dd" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M96 132 Q110 126 124 132" stroke="#ddc8dd" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <!-- Floating hearts -->
+      <text x="100" y="88" font-size="20" fill="rgba(216,191,216,.7)" text-anchor="middle">♥</text>
+      <text x="76" y="65" font-size="13" fill="rgba(155,77,155,.5)">♥</text>
+      <text x="140" y="60" font-size="16" fill="rgba(116,33,116,.45)">♥</text>
+      <text x="112" y="55" font-size="10" fill="rgba(216,191,216,.35)">♥</text>
+      <!-- Ground -->
+      <ellipse cx="110" cy="168" rx="88" ry="10" fill="rgba(83,21,83,.2)"/>
+      <text x="14" y="52" font-size="11" fill="rgba(216,191,216,.2)">✦</text>
+      <text x="200" y="44" font-size="9" fill="rgba(216,191,216,.16)">✦</text>
+    </svg>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="section-sm">
+  <div class="container">
+    <div class="spotlight-header" style="margin-bottom:1.5rem">
+      <div>
+        <div class="spotlight-title">💕 Sevgiliye Sorular</div>
+        <div class="spotlight-sub">30 soru · Kalpten kalbe bağlanın</div>
+      </div>
+      <button class="btn-game btn-game-mode" data-game-mode="sevgiliye-sorular">🃏 Oyun Modu</button>
+    </div>
+    <div class="question-list" id="sevgiliye-sorular">
+      <div class="question-item"><span class="question-text">Seni en çok ne mutlu eder?</span></div>
+      <div class="question-item"><span class="question-text">Benim en çok hangi özelliğimi beğeniyorsun?</span></div>
+      <div class="question-item"><span class="question-text">Benimle alakalı bir şeyi değiştirebilsen bu ne olurdu?</span></div>
+      <div class="question-item"><span class="question-text">İlişkimizde en unutamadığın an ne?</span></div>
+      <div class="question-item"><span class="question-text">İlişkimizde güçlendirmemiz gereken bir yön var mı?</span></div>
+      <div class="question-item"><span class="question-text">Bundan 10 yıl sonra nasıl oluruz sence?</span></div>
+      <div class="question-item"><span class="question-text">Hayallerindeki tatil nasıl?</span></div>
+      <div class="question-item"><span class="question-text">Hayatında gerçekleştirmek istediğin en büyük hedef neydi?</span></div>
+      <div class="question-item"><span class="question-text">Emekli olduğunda nerde ve nasıl yaşamak istersin?</span></div>
+      <div class="question-item"><span class="question-text">Kendinde en çok beğendiğin özellik ne?</span></div>
+      <div class="question-item"><span class="question-text">İlişkimize şunu yapsak daha kolay olur dediğin bir şey var mı?</span></div>
+      <div class="question-item"><span class="question-text">Benim en sevdiğim renk/hayvan olsaydım hangisi olurdum, neden?</span></div>
+      <div class="question-item"><span class="question-text">Geçmişinde en utandığın an ne?</span></div>
+      <div class="question-item"><span class="question-text">Bir günlüğüne istediğin gibi bir ortamda olsaydın, o ortam nasıl olurdu?</span></div>
+      <div class="question-item"><span class="question-text">Geçmişteki kendine bir tavsiye vermek isteseydin ne olurdu?</span></div>
+      <div class="question-item"><span class="question-text">Sence aşk nasıl bir şey?</span></div>
+      <div class="question-item"><span class="question-text">Seçme şansın olsaydı parayı mı huzuru mu seçerdin?</span></div>
+      <div class="question-item"><span class="question-text">Bir süper gücün olsaydı ne olurdu ve nasıl kullanırdın?</span></div>
+      <div class="question-item"><span class="question-text">Beni en çok ne zaman sinir ediyorum seni?</span></div>
+      <div class="question-item"><span class="question-text">Benim en büyük korkum ne sence?</span></div>
+      <div class="question-item"><span class="question-text">Mevsim olsaydım hangisi olurdum?</span></div>
+      <div class="question-item"><span class="question-text">En az sevdiğin özelliğim ne?</span></div>
+      <div class="question-item"><span class="question-text">Seni hiç hayal kırıklığına uğrattım mı?</span></div>
+      <div class="question-item"><span class="question-text">Beni ilk gördüğün anda neler hissetmiştin?</span></div>
+      <div class="question-item"><span class="question-text">Senin için romantik bir gün nasıl olur?</span></div>
+      <div class="question-item"><span class="question-text">Benim aklımdan geçen tüm düşünceleri bilmek ister miydin?</span></div>
+      <div class="question-item"><span class="question-text">Bir hayvanın bedeninde bir gün geçirecek olsan bu hangi hayvan olurdu?</span></div>
+      <div class="question-item"><span class="question-text">Bir zaman makinen olsaydı hangi anına dönerdin?</span></div>
+      <div class="question-item"><span class="question-text">Bir filmin başrolü olsaydın hangisi olurdun?</span></div>
+      <div class="question-item"><span class="question-text">Aşkın bitip bitmediğini nasıl anlarsın?</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="simple-footer">
+  <div class="container">
+    <div class="footer-logo">♥ Çift Soruları</div>
+    <div class="footer-links">
+      <a href="index.html">Anasayfa</a>
+      <a href="ok-nok.html">OK mu NOK mu</a>
+      <a href="kac-kizarsin.html">Kaç Kızarsın</a>
+      <a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a>
+    </div>
+    <p class="copyright">&copy; 2026 Çift Soruları</p>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Yukarı">↑</button>
+<button id="random-fab" aria-label="Rastgele Soru"><span>🎲</span><span class="fab-label">Rastgele</span></button>
+<button id="fav-fab" aria-label="Favorilerim">❤️<span class="fav-badge" style="display:none">0</span></button>
+<div id="favs-panel"></div>
+
+<div id="game-mode-overlay" role="dialog" aria-modal="true">
+  <div id="game-mode-card">
+    <div class="gm-header"><span class="gm-type question" id="gm-type">❓ Soru</span><button class="gm-close" id="gm-close">✕</button></div>
+    <div class="gm-cat" id="gm-cat-name">Sevgiliye Sorular</div>
+    <div class="gm-progress"><div class="gm-progress-fill" id="gm-progress-fill" style="width:0%"></div></div>
+    <div class="gm-question entering" id="gm-question">Yükleniyor...</div>
+    <div class="gm-footer">
+      <button class="gm-nav" id="gm-prev">←</button>
+      <select class="gm-cat-sel" id="gm-cat-select"><option value="sevgiliye-sorular">Sevgiliye Sorular</option></select>
+      <button class="gm-next" id="gm-next">Sonraki →</button>
+      <button class="gm-shuffle" id="gm-shuffle">🔀</button>
+    </div>
+    <div class="gm-counter" id="gm-counter">1 / —</div>
+  </div>
+</div>
+<div id="random-modal-overlay" role="dialog" aria-modal="true">
+  <div id="random-modal">
+    <div class="modal-header"><span class="modal-title">🎲 Rastgele Soru</span><button class="modal-close" id="rm-close">✕</button></div>
+    <div class="modal-category-badge" id="rm-category">—</div>
+    <div class="modal-question-text" id="rm-question-text">...</div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-next" id="rm-next">🎲 Yeni</button>
+      <button class="modal-btn modal-btn-copy" id="rm-copy">📋 Kopyala</button>
+      <button class="modal-btn modal-btn-whatsapp" id="rm-whatsapp">💬 WA</button>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

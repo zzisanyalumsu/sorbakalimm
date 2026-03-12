@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Çiftler için sorular - Sevgilinizle keyifli vakit geçirin, birbirinizi daha yakından tanıyın. Premium soru deneyimi.">
+    <meta name="keywords" content="çift soruları, sevgili soruları, romantik sorular, cesaret doğruluk, ilişki soruları, çift oyunları">
+    <meta name="author" content="Çift Soruları">
+    <meta property="og:title" content="Çiftler İçin Sorular - Birbirinizi Keşfedin">
+    <meta property="og:description" content="Sevgilinizle oyunlar oynayın ve birbirinizi daha yakından tanıyın">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#531553">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.json">
+    <title>Sevgiliye Sorular — Çift Soruları</title>
+    <link rel="stylesheet" href="zisanimwebstyle.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<div id="toast"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" role="navigation">
+  <div class="navbar-wrapper">
+    <a href="index.html" class="navbar-brand">
+      <span class="brand-heart">♥</span> Çift Soruları
+    </a>
+    <ul class="navbar-menu">
+      <li><a href="index.html">Anasayfa</a></li>
+      <li><a href="sevgiliye-sorular-v2.html" class="active">Sevgiliye Sorular</a></li>
+      <li><a href="genel-kultur.html">Genel Kültür</a></li>
+      <li><a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a></li>
+    </ul>
+    <div class="navbar-right">
+      <button id="theme-toggle">☀️ Aydınlık</button>
+      <button class="mobile-toggle" aria-label="Menü">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-simple" aria-labelledby="hero-title">
+  <div class="container">
+    <div>
+      <h1 id="hero-title">💕 Sevgiliye <span class="accent">Sorular</span></h1>
+      <p class="hero-subtitle">Keyifli vakit geçirin ve birbirinizi daha yakından tanıyın. İlişkinizi güçlendirecek sorular ve oyunlarla unutulmaz anlar yaşayın.</p>
+    </div>
+    <img src="images/resim1.png" alt="Çift Soruları" class="page-scene" />
+  </div>
+</section>
+
+<!-- Soru Bölümleri -->
+<section class="section-sm" id="questions">
+  <div class="container">
+                
+                <!-- Ok mu Nok mu Soruları -->
+                <div class="question-category" id="ok-nok">
+                    <h2>Ok mu Nok mu?</h2>
+                    <div class="question-list">
+                        <div class="question-item">1. Partnerin eski sevgilisini sosyal medyadan takip ediyor... ok mu nok mu?</div>
+                        <div class="question-item">2. Partnerinin ayağı kokuyor... ok mu nok mu?</div>
+                        <div class="question-item">3. Partnerin hep kendi sevdiği yemeği yemek istiyor... ok mu nok mu?</div>
+                        <div class="question-item">4. Partnerin ekran süresi çok fazla... ok mu nok mu?</div>
+                        <div class="question-item">5. Partnerin ailesi aşırı muhafazakar/seküler... ok mu nok mu?</div>
+                        <div class="question-item">6. Partnerin çok miskin... ok mu nok mu?</div>
+                        <div class="question-item">7. Partnerin çok sık iş seyahatine çıkıyor... ok mu nok mu?</div>
+                        <div class="question-item">8. Partneriniz öne annesinin oturmasını istiyor... ok mu nok mu?</div>
+                        <div class="question-item">9. Partneriniz yemek masasında annesinin yemeklerini övüyor... ok mu nok mu?</div>
+                        <div class="question-item">10. Partneriniz sadece kendini haklı görüyor... ok mu nok mu?</div>
+                        <div class="question-item">11. Partnerinin yemek zevki seninkiyle uyuşmuyor... ok mu nok mu?</div>
+                        <div class="question-item">12. Partneriniz aşırı kıskançlık gösteriyor (kısıtlama yok)... ok mu nok mu?</div>
+                        <div class="question-item">13. Partneriniz sosyal medya hesabınızı kapatıp ortak açmak istiyor... ok mu nok mu?</div>
+                        <div class="question-item">14. Partneriniz özel günlere çok önem vermiyor... ok mu nok mu?</div>
+                        <div class="question-item">15. Partneriniz eski sevgiliyle hala arkadaş... ok mu nok mu?</div>
+                        <div class="question-item">16. Partneriniz eski sevgilisine başsağlığı dileyebilir mi... ok mu nok mu?</div>
+                        <div class="question-item">17. Partneriniz ailesine aşırı bağlı... ok mu nok mu?</div>
+                        <div class="question-item">18. Partnerinizin en yakın arkadaşı karşı cins... ok mu nok mu?</div>
+                        <div class="question-item">19. Partneriniz haftanın beş günü arkadaşlarıyla görüşmek istiyor... ok mu nok mu?</div>
+                        <div class="question-item">20. Partneriniz her şeyi kontrol etmek isteyen biri... ok mu nok mu?</div>
+                        <div class="question-item">21. Partneriniz sosyal medyada aktif birisi... ok mu nok mu?</div>
+                        <div class="question-item">22. Partneriniz sosyal medyadan karşı cins influencer takip edebilir... ok mu nok mu?</div>
+                        <div class="question-item">23. Partneriniz kız kıza / erkek erkeğe tatile çıkabilir... ok mu nok mu?</div>
+                        <div class="question-item">24. Partneriniz gece geç saatlere kadar dışarıda kalabilir... ok mu nok mu?</div>
+                        <div class="question-item">25. Partneriniz sizden az kazanabilir... ok mu nok mu?</div>
+                        <div class="question-item">26. Partneriniz ünlüler hakkında "çok güzel / çok yakışıklı" yorumu yapabilir... ok mu nok mu?</div>
+                        <div class="question-item">27. Partneriniz sosyal medyada bir kadının fotoğrafını beğenebilir... ok mu nok mu?</div>
+                        <div class="question-item">28. Partneriniz kariyeri için başka bir şehire taşınabilir... ok mu nok mu?</div>
+                        <div class="question-item">29. Partneriniz spor salonunda karşı cins PT ile çalışabilir... ok mu nok mu?</div>
+                        <div class="question-item">30. Partneriniz karşı cinse iltifat edebilir... ok mu nok mu?</div>
+                        <div class="question-item">31. Partneriniz karşı cins bir profesyonele masaj yaptırabilir... ok mu nok mu?</div>
+                        <div class="question-item">32. Partneriniz önceki ilişkilerinden bahsedebilir... ok mu nok mu?</div>
+                    </div>
+                </div>
+
+                <!-- Kaç Kızarsın Soruları -->
+                <div class="question-category" id="kac-kizarsin">
+                    <h2>Kaç Kızarsın (1/10)?</h2>
+                    <div class="question-list">
+                        <div class="question-item">1. Başkaları için planınızı iptal ediyor</div>
+                        <div class="question-item">2. Senden izinsiz küs olduğunuz arkadaşlarınızla görüşüyor</div>
+                        <div class="question-item">3. Kafede random bir kızla sohbet ediyor</div>
+                        <div class="question-item">4. Eski sevgilisini stalklarken yakaladın</div>
+                        <div class="question-item">5. Habersiz ortak arkadaşlarla görüşüyor</div>
+                        <div class="question-item">6. Gece arkadaşlarıyla çıkınca şarjı bitiyor</div>
+                        <div class="question-item">7. Bir plan yaparken veya yaptığında sana haber vermiyor</div>
+                        <div class="question-item">8. Sana sormadan yemeğinden alıyor</div>
+                        <div class="question-item">9. Değer verdiğin bir eşyayı hor kullanıyor</div>
+                        <div class="question-item">10. Senin önemli bir işin varken sürekli arıyor</div>
+                        <div class="question-item">11. Dışardayken hiç aramıyor</div>
+                        <div class="question-item">12. Sevgilin arkadaş ortamında soğuk davranıyor</div>
+                        <div class="question-item">13. Ortak verilmesi gereken kararlarda tek başına karar alıyor</div>
+                        <div class="question-item">14. Ortak birikiminizden size sormadan harcıyor</div>
+                        <div class="question-item">15. Ortamına haberin olmadan erkek/kız arkadaşları geliyor ve haber vermiyor</div>
+                    </div>
+                </div>
+
+                <!-- Sevgiliye Sorulacak Sorular -->
+                <div class="question-category" id="sevgiliye-sorular">
+                    <h2>Sevgiliye Sorulacak Sorular</h2>
+                    <div class="question-list">
+                        <div class="question-item">1. Seni en çok ne mutlu eder?</div>
+                        <div class="question-item">2. Benim en çok hangi özelliğimi beğeniyorsun?</div>
+                        <div class="question-item">3. Benimle alakalı bir şeyi değiştirebilsen bu ne olurdu?</div>
+                        <div class="question-item">4. İlişkimizde en unutamadığın an ne?</div>
+                        <div class="question-item">5. İlişkimizde güçlendirmemiz gereken yönü var mı sence?</div>
+                        <div class="question-item">6. Bundan 10 yıl sonra nasıl oluruz sence?</div>
+                        <div class="question-item">7. Hayallerindeki tatil nasıl?</div>
+                        <div class="question-item">8. Hayatında gerçekleştirmek istediğin en büyük hedef neydi?</div>
+                        <div class="question-item">9. Emekli olduğunda nerde ve nasıl yaşamak istersin?</div>
+                        <div class="question-item">10. Kendinde beğendiğin özellik ne?</div>
+                        <div class="question-item">11. İlişkimize şunu yapsak her şey daha kolay olur dediğin bir şey var mı?</div>
+                        <div class="question-item">12. Benim en sevdiğim renk/hayvan olsaydım hangisi olurdum, neden?</div>
+                        <div class="question-item">13. Geçmişinde en utandığın anın ne?</div>
+                        <div class="question-item">14. Bir günlüğüne istediğin gibi bir ortamda olsaydın, o ortam nasıl olurdu?</div>
+                        <div class="question-item">15. Geçmişteki kendine bir tavsiye vermek isteseydin ne olurdu?</div>
+                        <div class="question-item">16. Sence aşk nasıl bir şey?</div>
+                        <div class="question-item">17. Seçme şansın olsaydı parayı mı huzuru mu seçerdin?</div>
+                        <div class="question-item">18. Bir süper gücün olsaydı ne olurdu ve bunu nasıl kullanırdın?</div>
+                        <div class="question-item">19. Beni en çok ne zaman sinirlendiriyorsun?</div>
+                        <div class="question-item">20. Benim en büyük korkum ne?</div>
+                        <div class="question-item">21. Mevsim olsaydım hangisi olurdum?</div>
+                        <div class="question-item">22. En az sevdiğin özelliğim ne?</div>
+                        <div class="question-item">23. Seni hiç hayal kırıklığına uğrattım mı?</div>
+                        <div class="question-item">24. Beni ilk gördüğün anda neler hissetmiştin?</div>
+                        <div class="question-item">25. Senin için romantik bir gün nasıl olur?</div>
+                        <div class="question-item">26. Benim aklımdan geçen tüm düşünceleri bilmek ister miydin?</div>
+                        <div class="question-item">27. Bir hayvanın bedeninde bir gün geçirecek olsan bu hangi hayvan olurdu?</div>
+                        <div class="question-item">28. Eğer bir zaman makinen olsaydı hangi anına dönerdin?</div>
+                        <div class="question-item">29. Bir filmin başrolü olsaydın hangisi olurdun?</div>
+                        <div class="question-item">30. Aşkın bitip bitmediğini nasıl anlarsın?</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+<!-- Diğer Kategoriler -->
+<section class="section-sm" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Keşfet</span>
+      <h2>Diğer Kategoriler</h2>
+    </div>
+    <div class="categories-strip">
+      <a href="index.html" class="cat-card">
+        <span class="cat-card-icon">🏠</span>
+        <div class="cat-card-text">
+          <strong>Anasayfa</strong>
+          <span>Çiftler için temel sorular</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
+      </a>
+      <a href="genel-kultur.html" class="cat-card">
+        <span class="cat-card-icon">📚</span>
+        <div class="cat-card-text">
+          <strong>Genel Kültür</strong>
+          <span>Birbirinizin bilgi birikimini test edin</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
+      </a>
+      <a href="cesaret-dogruluk.html" class="cat-card">
+        <span class="cat-card-icon">⚡</span>
+        <div class="cat-card-text">
+          <strong>Cesaret &amp; Doğruluk</strong>
+          <span>Klasik oyun</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="simple-footer">
+  <div class="container">
+    <div class="footer-logo">♥ Çift Soruları</div>
+    <p>Sevgilinizle keyifli vakit geçirin, birbirinizi keşfedin</p>
+    <div class="footer-links">
+      <a href="index.html">Anasayfa</a>
+      <a href="sevgiliye-sorular-v2.html">Sevgiliye Sorular</a>
+      <a href="genel-kultur.html">Genel Kültür</a>
+      <a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a>
+    </div>
+    <p class="copyright">&copy; 2026 Çift Soruları</p>
+  </div>
+</footer>
+
+<!-- FLOATING ELEMENTS -->
+<button id="back-to-top" aria-label="Yukarı">↑</button>
+<button id="random-fab" aria-label="Rastgele Soru">
+  <span>🎲</span><span class="fab-label">Rastgele</span>
+</button>
+<button id="fav-fab" aria-label="Favorilerim">
+  ❤️<span class="fav-badge" style="display:none">0</span>
+</button>
+<div id="favs-panel"></div>
+
+<!-- GAME MODE MODAL -->
+<div id="game-mode-overlay" role="dialog" aria-modal="true" aria-label="Oyun Modu">
+  <div id="game-mode-card">
+    <div class="gm-header">
+      <span class="gm-type question" id="gm-type">❓ Soru</span>
+      <button class="gm-close" id="gm-close" aria-label="Kapat">✕</button>
+    </div>
+    <div class="gm-cat" id="gm-cat-name">Tüm Sorular</div>
+    <div class="gm-progress"><div class="gm-progress-fill" id="gm-progress-fill" style="width:0%"></div></div>
+    <div class="gm-question entering" id="gm-question">Yükleniyor...</div>
+    <div class="gm-footer">
+      <button class="gm-nav" id="gm-prev" aria-label="Önceki">←</button>
+      <select class="gm-cat-sel" id="gm-cat-select">
+        <option value="all">Tüm Sorular</option>
+      </select>
+      <button class="gm-next" id="gm-next">Sonraki →</button>
+      <button class="gm-shuffle" id="gm-shuffle" aria-label="Karıştır">🔀</button>
+    </div>
+    <div class="gm-counter" id="gm-counter">1 / —</div>
+  </div>
+</div>
+
+<!-- RANDOM MODAL -->
+<div id="random-modal-overlay" role="dialog" aria-modal="true">
+  <div id="random-modal">
+    <div class="modal-header">
+      <span class="modal-title">🎲 Rastgele Soru</span>
+      <button class="modal-close" id="rm-close" aria-label="Kapat">✕</button>
+    </div>
+    <div class="modal-category-badge" id="rm-category">—</div>
+    <div class="modal-question-text" id="rm-question-text">...</div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-next" id="rm-next">🎲 Yeni Soru</button>
+      <button class="modal-btn modal-btn-copy" id="rm-copy">📋 Kopyala</button>
+      <button class="modal-btn modal-btn-whatsapp" id="rm-whatsapp">💬 WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script src="zisanimwebscript.js"></script>
+</body>
+</html>

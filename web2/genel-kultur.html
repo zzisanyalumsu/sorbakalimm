@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Genel kültür soruları - Çiftler için eğitici ve eğlenceli premium genel kültür soruları. Bilginizi test edin.">
+    <meta name="keywords" content="genel kültür soruları, çift oyunları, bilgi yarışması, eğitici sorular, trivia">
+    <meta name="theme-color" content="#531553">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.json">
+    <title>Genel Kültür Soruları — Çift Soruları</title>
+    <link rel="stylesheet" href="zisanimwebstyle.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<div id="toast"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" role="navigation">
+  <div class="navbar-wrapper">
+    <a href="index.html" class="navbar-brand">
+      <span class="brand-heart">♥</span> Çift Soruları
+    </a>
+    <ul class="navbar-menu">
+      <li><a href="index.html">Anasayfa</a></li>
+      <li><a href="sevgiliye-sorular-v2.html">Sevgiliye Sorular</a></li>
+      <li><a href="genel-kultur.html" class="active">Genel Kültür</a></li>
+      <li><a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a></li>
+    </ul>
+    <div class="navbar-right">
+      <button id="theme-toggle">☀️ Aydınlık</button>
+      <button class="mobile-toggle" aria-label="Menü">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-simple" aria-labelledby="hero-title">
+  <div class="container">
+    <div>
+      <h1 id="hero-title">📚 Genel Kültür <span class="accent">Soruları</span></h1>
+      <p class="hero-subtitle">Birbirinizin bilgi birikimini test edin ve eğlenceli sorularla keyifli vakit geçirin.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Soru Bölümleri -->
+<section class="section-sm" id="questions">
+  <div class="container">
+                
+                <!-- Türkiye Hakkında -->
+                <div class="question-category" id="turkiye">
+                    <h2>🇹🇷 Türkiye Hakkında</h2>
+                    <div class="question-list">
+                        <div class="question-item">1. Türkiye'nin en kalabalık şehri hangisidir?</div>
+                        <div class="question-item">2. TBMM hangi yıl açılmıştır?</div>
+                        <div class="question-item">3. Türkiye'nin en uzun nehri hangisidir?</div>
+                        <div class="question-item">4. Türkiye'nin en yüksek dağı hangisidir?</div>
+                        <div class="question-item">5. Türkiye'nin yüzölçümü en büyük ili hangisidir?</div>
+                        <div class="question-item">6. İstiklal Marşı'nın yazarı kimdir?</div>
+                        <div class="question-item">7. Türkiye'nin ilk cumhurbaşkanı kimdir?</div>
+                        <div class="question-item">8. Kapadokya hangi ildedir?</div>
+                        <div class="question-item">9. Pamukkale hangi ilimizdedir?</div>
+                        <div class="question-item">10. Türkiye'nin en büyük gölü hangisidir?</div>
+                        <div class="question-item">11. Çanakkale Savaşı hangi yıllarda yapılmıştır?</div>
+                        <div class="question-item">12. İstanbul hangi yıllar arasında başkent olmuştur?</div>
+                        <div class="question-item">13. Türkiye'de kaç il vardır?</div>
+                        <div class="question-item">14. Ayasofya ilk olarak ne amaçla yapılmıştır?</div>
+                        <div class="question-item">15. Türkiye'nin en uzun sahil şeridi hangi bölgededir?</div>
+                        <div class="question-item">16. Türkiye'nin en kuzeyindeki il nedir?</div>
+                    </div>
+                </div>
+
+                <!-- Dünya Hakkında -->
+                <div class="question-category" id="dunya">
+                    <h2>🌍 Dünya Hakkında</h2>
+                    <div class="question-list">
+                        <div class="question-item">1. Dünyanın en büyük kıtası hangisidir?</div>
+                        <div class="question-item">2. En kalabalık ülke hangisidir?</div>
+                        <div class="question-item">3. Birleşmiş Milletler hangi yıl kurulmuştur?</div>
+                        <div class="question-item">4. Dünyanın en büyük okyanusu hangisidir?</div>
+                        <div class="question-item">5. En uzun nehir hangisidir?</div>
+                        <div class="question-item">6. En yüksek dağ hangisidir?</div>
+                        <div class="question-item">7. En küçük ülke hangisidir?</div>
+                        <div class="question-item">8. Dünya kaç kıtadan oluşur?</div>
+                        <div class="question-item">9. En çok konuşulan ana dil hangisidir?</div>
+                        <div class="question-item">10. Özgürlük Heykeli hangi şehirdedir?</div>
+                        <div class="question-item">11. Dünya'nın uydusu nedir?</div>
+                        <div class="question-item">12. En soğuk kıta hangisidir?</div>
+                        <div class="question-item">13. Güneş Sistemi'nde kaç gezegen vardır?</div>
+                        <div class="question-item">14. En büyük çöl hangisidir?</div>
+                        <div class="question-item">15. Dünyada en çok turist çeken ülke hangisidir?</div>
+                        <div class="question-item">16. Kuzey ve Güney Amerika'yı ayıran kanal hangisidir?</div>
+                        <div class="question-item">17. Dünya Sağlık Örgütü'nün kısaltması nedir?</div>
+                        <div class="question-item">18. En derin okyanus çukuru hangisidir?</div>
+                        <div class="question-item">19. Dünya'nın şekli neye benzetilir?</div>
+                    </div>
+                </div>
+
+                <!-- Tarih -->
+                <div class="question-category" id="tarih">
+                    <h2>📜 Tarih</h2>
+                    <div class="question-list">
+                        <div class="question-item">1. Yazıyı ilk kimler bulmuştur?</div>
+                        <div class="question-item">2. İlk Çağ hangi olayla başlamıştır?</div>
+                        <div class="question-item">3. İstanbul'un fethi hangi yıl gerçekleşmiştir?</div>
+                        <div class="question-item">4. Orta Çağ hangi olayla sona ermiştir?</div>
+                        <div class="question-item">5. Fransız İhtilali hangi yıl olmuştur?</div>
+                        <div class="question-item">6. Rönesans hangi ülkede başlamıştır?</div>
+                        <div class="question-item">7. Sanayi Devrimi ilk hangi ülkede ortaya çıkmıştır?</div>
+                        <div class="question-item">8. İlk Türk devleti hangisidir?</div>
+                        <div class="question-item">9. Osmanlı Devleti hangi yıl kurulmuştur?</div>
+                        <div class="question-item">10. Kurtuluş Savaşı hangi yıllar arasında yapılmıştır?</div>
+                        <div class="question-item">11. İlk çağ uygarlıklarından biri olan Hititlerin başkenti neresidir?</div>
+                        <div class="question-item">12. Magna Carta hangi ülkede imzalanmıştır?</div>
+                        <div class="question-item">13. Amerika kıtasını keşfeden kimdir?</div>
+                        <div class="question-item">14. İlk olimpiyatlar nerede yapılmıştır?</div>
+                        <div class="question-item">15. Roma İmparatorluğu hangi yıl ikiye ayrılmıştır?</div>
+                        <div class="question-item">16. Tarihte "Kara Ölüm" olarak bilinen olay nedir?</div>
+                        <div class="question-item">17. İlk matbaayı kim icat etmiştir?</div>
+                        <div class="question-item">18. Soğuk Savaş hangi iki blok arasında yaşanmıştır?</div>
+                        <div class="question-item">19. Lozan Antlaşması hangi yıl imzalanmıştır?</div>
+                        <div class="question-item">20. Cumhuriyet hangi yıl ilan edilmiştir?</div>
+                    </div>
+                </div>
+
+                <!-- Spor -->
+                <div class="question-category" id="spor">
+                    <h2>⚽ Spor</h2>
+                    <div class="question-list">
+                        <div class="question-item">1. Modern Olimpiyatlar ilk kez hangi yıl yapılmıştır?</div>
+                        <div class="question-item">2. Futbolda bir takım sahada kaç oyuncuyla yer alır?</div>
+                        <div class="question-item">3. FIFA Dünya Kupası kaç yılda bir yapılır?</div>
+                        <div class="question-item">4. Basketbolda pota kaç metre yüksekliktedir?</div>
+                        <div class="question-item">5. Türkiye'nin en çok şampiyon olan futbol takımı hangisidir?</div>
+                        <div class="question-item">6. Voleybolda bir set kaç sayıda biter?</div>
+                        <div class="question-item">7. Teniste "Grand Slam" ne anlama gelir?</div>
+                        <div class="question-item">8. 100 metre dünya rekoru kime aittir?</div>
+                        <div class="question-item">9. Olimpiyat bayrağında kaç halka vardır?</div>
+                        <div class="question-item">10. Futbolda ofsayt kuralı neyle ilgilidir?</div>
+                        <div class="question-item">11. Formula 1'de yarışlara ne ad verilir?</div>
+                        <div class="question-item">12. Bir futbol maçı kaç dakikadır?</div>
+                        <div class="question-item">13. Türkiye Milli Takımı ilk kez hangi Dünya Kupası'na katılmıştır?</div>
+                        <div class="question-item">14. Basketbolda bir maç kaç periyottur?</div>
+                        <div class="question-item">15. En çok olimpiyat madalyası kazanan sporcu kimdir?</div>
+                        <div class="question-item">16. Halter hangi spor dalına girer?</div>
+                        <div class="question-item">17. Wimbledon hangi sporla ilgilidir?</div>
+                        <div class="question-item">18. UEFA'nın açılımı nedir?</div>
+                        <div class="question-item">19. Maraton koşusu yaklaşık kaç kilometredir?</div>
+                        <div class="question-item">20. Fair-play ne anlama gelir?</div>
+                    </div>
+                </div>
+
+                <!-- Coğrafya -->
+                <div class="question-category" id="cografya">
+                    <h2>🗺️ Coğrafya</h2>
+                    <div class="question-list">
+                        <div class="question-item">1. Ekvator çizgisi Dünya'yı nasıl ikiye ayırır?</div>
+                        <div class="question-item">2. Türkiye hangi yarımkürede yer alır?</div>
+                        <div class="question-item">3. Enlem ve boylam neyi belirtir?</div>
+                        <div class="question-item">4. Haritalarda kullanılan ölçek neyi gösterir?</div>
+                        <div class="question-item">5. İklim ile hava durumu arasındaki fark nedir?</div>
+                        <div class="question-item">6. Muson iklimi hangi bölgelerde görülür?</div>
+                        <div class="question-item">7. Türkiye'de Akdeniz ikliminin bitki örtüsü nedir?</div>
+                        <div class="question-item">8. Delta nedir?</div>
+                        <div class="question-item">9. Türkiye'de karasal iklim en çok hangi bölgede görülür?</div>
+                        <div class="question-item">10. Rüzgâr nasıl oluşur?</div>
+                        <div class="question-item">11. En çok yağış alan iklim hangisidir?</div>
+                        <div class="question-item">12. Türkiye'nin en batı noktası neresidir?</div>
+                        <div class="question-item">13. Kutuplarda neden yerleşme azdır?</div>
+                        <div class="question-item">14. Göl ile deniz arasındaki fark nedir?</div>
+                        <div class="question-item">15. Dünya'nın günlük hareketinin sonucu nedir?</div>
+                        <div class="question-item">16. Türkiye'de en fazla deprem görülen bölge hangisidir?</div>
+                        <div class="question-item">17. Haritada yükselti hangi renkle gösterilir?</div>
+                        <div class="question-item">18. Tropikal kuşak nerede bulunur?</div>
+                        <div class="question-item">19. Akarsu rejimi neyi ifade eder?</div>
+                    </div>
+                </div>
+
+                <!-- Bilim -->
+                <div class="question-category" id="bilim">
+                    <h2>🔬 Bilim</h2>
+                    <div class="question-list">
+                        <div class="question-item">1. DNA'nın açılımı nedir?</div>
+                        <div class="question-item">2. Güneş bir yıldız mıdır?</div>
+                        <div class="question-item">3. Işık hızı yaklaşık kaç km/s'dir?</div>
+                        <div class="question-item">4. Atomun merkezinde ne bulunur?</div>
+                        <div class="question-item">5. İnsan kaç duyuyla çevreyi algılar?</div>
+                        <div class="question-item">6. Yer çekimini kim keşfetmiştir?</div>
+                        <div class="question-item">7. Su kaç derecede donar?</div>
+                        <div class="question-item">8. En küçük canlı birimi nedir?</div>
+                        <div class="question-item">9. Elektriği kim icat etmiştir?</div>
+                        <div class="question-item">10. Fotosentez nedir?</div>
+                        <div class="question-item">11. İnsan vücudunda kaç kemik vardır?</div>
+                        <div class="question-item">12. Beynin görevlerinden biri nedir?</div>
+                        <div class="question-item">13. Ses boşlukta yayılır mı?</div>
+                        <div class="question-item">14. Mikroskop ne işe yarar?</div>
+                        <div class="question-item">15. Dünya'nın kendi ekseni etrafındaki hareketine ne denir?</div>
+                        <div class="question-item">16. Kimyada pH neyi ölçer?</div>
+                        <div class="question-item">17. En sert doğal madde nedir?</div>
+                        <div class="question-item">18. Gökkuşağı nasıl oluşur?</div>
+                    </div>
+                </div>
+
+                <!-- Sanat -->
+                <div class="question-category" id="sanat">
+                    <h2>🎨 Sanat</h2>
+                    <div class="question-list">
+                        <div class="question-item">1. Mona Lisa tablosunun ressamı kimdir?</div>
+                        <div class="question-item">2. Heykel, resim, müzik hangi sanat dalına girer?</div>
+                        <div class="question-item">3. Türk edebiyatında "Saf Şiir" akımının temsilcisi kimdir?</div>
+                        <div class="question-item">4. Picasso hangi sanat akımının öncüsüdür?</div>
+                        <div class="question-item">5. Tiyatroda sahne arkasına ne ad verilir?</div>
+                        <div class="question-item">6. Ebru sanatı nedir?</div>
+                        <div class="question-item">7. Senfoni hangi sanat dalına aittir?</div>
+                        <div class="question-item">8. Minyatür sanatı hangi kültüre aittir?</div>
+                        <div class="question-item">9. Türk sinemasında Yeşilçam neyi ifade eder?</div>
+                        <div class="question-item">10. Perspektif nedir?</div>
+                        <div class="question-item">11. Seramik hangi malzemeyle yapılır?</div>
+                        <div class="question-item">12. Şiirde ölçü ne demektir?</div>
+                        <div class="question-item">13. Bale hangi ülkeye aittir?</div>
+                        <div class="question-item">14. Klasik müzikte "nota" neyi ifade eder?</div>
+                        <div class="question-item">15. Mimar Sinan'ın en ünlü eseri hangisidir?</div>
+                        <div class="question-item">16. Karikatür neyi amaçlar?</div>
+                        <div class="question-item">17. Halk müziğinde kullanılan bir çalgı söyleyiniz.</div>
+                        <div class="question-item">18. Roman nedir?</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+<!-- Diğer Kategoriler -->
+<section class="section-sm" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Keşfet</span>
+      <h2>Diğer Kategoriler</h2>
+    </div>
+    <div class="categories-strip">
+      <a href="index.html" class="cat-card">
+        <span class="cat-card-icon">🏠</span>
+        <div class="cat-card-text">
+          <strong>Anasayfa</strong>
+          <span>Çiftler için temel sorular</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
+      </a>
+      <a href="sevgiliye-sorular-v2.html" class="cat-card">
+        <span class="cat-card-icon">💕</span>
+        <div class="cat-card-text">
+          <strong>Sevgiliye Sorular</strong>
+          <span>Romantik soru oyunları</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
+      </a>
+      <a href="cesaret-dogruluk.html" class="cat-card">
+        <span class="cat-card-icon">⚡</span>
+        <div class="cat-card-text">
+          <strong>Cesaret &amp; Doğruluk</strong>
+          <span>Klasik oyun</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="simple-footer">
+  <div class="container">
+    <div class="footer-logo">♥ Çift Soruları</div>
+    <p>Sevgilinizle keyifli vakit geçirin, birbirinizi keşfedin</p>
+    <div class="footer-links">
+      <a href="index.html">Anasayfa</a>
+      <a href="sevgiliye-sorular-v2.html">Sevgiliye Sorular</a>
+      <a href="genel-kultur.html">Genel Kültür</a>
+      <a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a>
+    </div>
+    <p class="copyright">&copy; 2026 Çift Soruları</p>
+  </div>
+</footer>
+
+<!-- FLOATING ELEMENTS -->
+<button id="back-to-top" aria-label="Yukarı">↑</button>
+<button id="random-fab" aria-label="Rastgele Soru">
+  <span>🎲</span><span class="fab-label">Rastgele</span>
+</button>
+<button id="fav-fab" aria-label="Favorilerim">
+  ❤️<span class="fav-badge" style="display:none">0</span>
+</button>
+<div id="favs-panel"></div>
+
+<!-- GAME MODE MODAL -->
+<div id="game-mode-overlay" role="dialog" aria-modal="true" aria-label="Oyun Modu">
+  <div id="game-mode-card">
+    <div class="gm-header">
+      <span class="gm-type question" id="gm-type">❓ Soru</span>
+      <button class="gm-close" id="gm-close" aria-label="Kapat">✕</button>
+    </div>
+    <div class="gm-cat" id="gm-cat-name">Tüm Sorular</div>
+    <div class="gm-progress"><div class="gm-progress-fill" id="gm-progress-fill" style="width:0%"></div></div>
+    <div class="gm-question entering" id="gm-question">Yükleniyor...</div>
+    <div class="gm-footer">
+      <button class="gm-nav" id="gm-prev" aria-label="Önceki">←</button>
+      <select class="gm-cat-sel" id="gm-cat-select">
+        <option value="all">Tüm Sorular</option>
+      </select>
+      <button class="gm-next" id="gm-next">Sonraki →</button>
+      <button class="gm-shuffle" id="gm-shuffle" aria-label="Karıştır">🔀</button>
+    </div>
+    <div class="gm-counter" id="gm-counter">1 / —</div>
+  </div>
+</div>
+
+<!-- RANDOM MODAL -->
+<div id="random-modal-overlay" role="dialog" aria-modal="true">
+  <div id="random-modal">
+    <div class="modal-header">
+      <span class="modal-title">🎲 Rastgele Soru</span>
+      <button class="modal-close" id="rm-close" aria-label="Kapat">✕</button>
+    </div>
+    <div class="modal-category-badge" id="rm-category">—</div>
+    <div class="modal-question-text" id="rm-question-text">...</div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-next" id="rm-next">🎲 Yeni Soru</button>
+      <button class="modal-btn modal-btn-copy" id="rm-copy">📋 Kopyala</button>
+      <button class="modal-btn modal-btn-whatsapp" id="rm-whatsapp">💬 WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script src="zisanimwebscript.js"></script>
+</body>
+</html>
+</html>

@@ -1,0 +1,426 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Çiftler için genel kültür soruları. 130 soru, 7 kategori. Cevap butonuyla kolay öğren.">
+  <meta name="theme-color" content="#531553">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <title>Genel Kültür Soruları — Çift Soruları</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<div id="toast"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" role="navigation">
+  <div class="navbar-wrapper">
+    <a href="index.html" class="navbar-brand">
+      <span class="brand-heart">♥</span> Çift Soruları
+    </a>
+    <ul class="navbar-menu">
+      <li class="has-dropdown">
+        <a href="index.html">Anasayfa</a>
+        <div class="mega-dropdown">
+          <div class="dropdown-content">
+            <a href="ok-nok.html" class="mega-item"><span class="mega-icon">🤔</span>OK mu NOK mu</a>
+            <a href="kac-kizarsin.html" class="mega-item"><span class="mega-icon">😤</span>Kaç Kızarsın</a>
+            <a href="sevgiliye-sorular.html" class="mega-item"><span class="mega-icon">💕</span>Sevgiliye Sorular</a>
+          </div>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="genel-kultur.html" class="active">Genel Kültür</a>
+        <div class="mega-dropdown">
+          <div class="dropdown-content">
+            <a href="#turkiye-cat" class="mega-item"><span class="mega-icon">🇹🇷</span>Türkiye</a>
+            <a href="#dunya-cat" class="mega-item"><span class="mega-icon">🌍</span>Dünya</a>
+            <a href="#tarih-cat" class="mega-item"><span class="mega-icon">📜</span>Tarih</a>
+            <a href="#spor-cat" class="mega-item"><span class="mega-icon">⚽</span>Spor</a>
+            <a href="#cografya-cat" class="mega-item"><span class="mega-icon">🗺️</span>Coğrafya</a>
+            <a href="#bilim-cat" class="mega-item"><span class="mega-icon">🔬</span>Bilim</a>
+            <a href="#sanat-cat" class="mega-item"><span class="mega-icon">🎨</span>Sanat</a>
+          </div>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a>
+        <div class="mega-dropdown">
+          <div class="dropdown-content">
+            <a href="cesaret-dogruluk.html#dogruluk-50" class="mega-item"><span class="mega-icon">💬</span>50 Doğruluk</a>
+            <a href="cesaret-dogruluk.html#cesaret-50" class="mega-item"><span class="mega-icon">⚡</span>50 Cesaret</a>
+            <a href="cesaret-dogruluk.html#ciftler-dogruluk" class="mega-item"><span class="mega-icon">💑</span>Çiftler Oyunu</a>
+            <a href="cesaret-dogruluk.html#yetiskin-dogruluk" class="mega-item"><span class="mega-icon">🔞</span>18+ Doğruluk</a>
+            <a href="cesaret-dogruluk.html#yetiskin-cesaret" class="mega-item"><span class="mega-icon">🔞</span>18+ Cesaret</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <div class="navbar-right">
+      <button id="theme-toggle">☀️ Aydınlık</button>
+      <button class="mobile-toggle" aria-label="Menü">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- SCORE BAR -->
+<div class="score-bar" id="score-bar">
+  <span class="score-item green">✓ Doğru: <strong id="score-num-correct">0</strong></span>
+  <span class="score-item red">✗ Yanlış: <strong id="score-num-wrong">0</strong></span>
+  <span class="score-item muted">📝 Toplam: <strong id="score-num-total">0</strong></span>
+  <button class="score-reset-btn" id="score-reset">↺ Sıfırla</button>
+</div>
+
+<!-- HERO -->
+<section class="hero-simple">
+  <div class="container">
+    <div class="hero-text">
+      <h1>Genel <span class="accent">Kültür</span></h1>
+      <p class="hero-subtitle">130 soru, 7 kategori. Kim daha bilgili? Cevap butonuyla anında öğren — skoru takip et.</p>
+    </div>
+    <!-- SVG: Quiz yarışması — iki figür masa başında, ortada ampul -->
+    <svg class="page-scene" viewBox="0 0 220 210" fill="none" aria-hidden="true">
+      <ellipse cx="110" cy="120" rx="95" ry="78" fill="rgba(83,21,83,.1)"/>
+      <!-- Table -->
+      <rect x="28" y="142" width="164" height="8" rx="3" fill="#531553"/>
+      <ellipse cx="110" cy="150" rx="82" ry="12" fill="rgba(83,21,83,.35)" stroke="rgba(216,191,216,.15)" stroke-width="1"/>
+      <!-- Left figure (leaning forward, hand raised) -->
+      <path d="M22 72 Q22 50 46 48 Q70 50 70 72" fill="#1a0a1a"/>
+      <circle cx="46" cy="78" r="20" fill="#eddded"/>
+      <ellipse cx="40" cy="78" rx="2.5" ry="2.5" fill="#1a0a1a"/>
+      <ellipse cx="52" cy="78" rx="2.5" ry="2.5" fill="#1a0a1a"/>
+      <path d="M40 87 Q46 93 52 87" stroke="#1a0a1a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M24 98 Q26 90 46 90 Q66 90 68 98 L72 142 L20 142 Z" fill="#742174"/>
+      <!-- Raised hand (answer!) -->
+      <path d="M67 96 Q73 82 71 70" stroke="#742174" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <circle cx="71" cy="68" r="8" fill="#eddded"/>
+      <!-- Book stack on table -->
+      <rect x="24" y="128" width="32" height="10" rx="2" fill="#9b4d9b" opacity=".65"/>
+      <rect x="26" y="119" width="28" height="10" rx="2" fill="#742174" opacity=".65"/>
+      <!-- Right figure (smiling, thinking) -->
+      <path d="M150 70 Q150 48 174 46 Q198 48 198 70" fill="#0e050e"/>
+      <circle cx="174" cy="76" r="22" fill="#f2e5f2"/>
+      <ellipse cx="167" cy="77" rx="2.8" ry="3" fill="#0e050e"/>
+      <ellipse cx="181" cy="77" rx="2.8" ry="3" fill="#0e050e"/>
+      <path d="M167 87 Q174 95 181 87" stroke="#0e050e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M152 96 Q154 88 174 88 Q194 88 196 96 L200 142 L148 142 Z" fill="#531553"/>
+      <!-- Lightbulb center -->
+      <circle cx="110" cy="52" r="20" fill="rgba(216,191,216,.1)"/>
+      <path d="M101 48 Q101 35 110 35 Q119 35 119 48 L117 59 L103 59 Z" fill="rgba(216,191,216,.65)"/>
+      <rect x="104" y="59" width="12" height="4" rx="2" fill="rgba(216,191,216,.45)"/>
+      <circle cx="106" cy="42" r="3" fill="rgba(255,255,255,.45)"/>
+      <line x1="110" y1="26" x2="110" y2="21" stroke="rgba(216,191,216,.4)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="121" y1="30" x2="125" y2="26" stroke="rgba(216,191,216,.3)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="99" y1="30" x2="95" y2="26" stroke="rgba(216,191,216,.3)" stroke-width="2" stroke-linecap="round"/>
+      <text x="83" y="22" font-size="11" fill="rgba(216,191,216,.3)">?</text>
+      <text x="131" y="28" font-size="9" fill="rgba(155,77,155,.3)">?</text>
+      <text x="15" y="50" font-size="9" fill="rgba(216,191,216,.18)">✦</text>
+      <text x="202" y="44" font-size="8" fill="rgba(216,191,216,.15)">✦</text>
+    </svg>
+  </div>
+</section>
+
+<!-- CATEGORY TABS -->
+<section class="section-sm">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1.75rem">
+      <div class="cat-tabs" style="margin-bottom:0;border-bottom:none;padding-bottom:0">
+        <button class="cat-tab active" data-target="all">Tümü</button>
+        <button class="cat-tab" data-target="turkiye-cat">🇹🇷 Türkiye</button>
+        <button class="cat-tab" data-target="dunya-cat">🌍 Dünya</button>
+        <button class="cat-tab" data-target="tarih-cat">📜 Tarih</button>
+        <button class="cat-tab" data-target="spor-cat">⚽ Spor</button>
+        <button class="cat-tab" data-target="cografya-cat">🗺️ Coğrafya</button>
+        <button class="cat-tab" data-target="bilim-cat">🔬 Bilim</button>
+        <button class="cat-tab" data-target="sanat-cat">🎨 Sanat</button>
+      </div>
+      <button class="btn-game btn-game-mode" data-game-mode="all">🃏 Oyun Modu</button>
+    </div>
+
+    <!-- SORULAR -->
+    <div class="questions-section" id="questions">
+
+      <!-- TÜRKİYE -->
+      <div class="question-category" id="turkiye-cat">
+        <div class="cat-section-header">
+          <h2>🇹🇷 Türkiye Hakkında</h2>
+          <button class="btn-game" data-game-mode="turkiye-cat">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Türkiye'nin en kalabalık şehri hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">TBMM hangi yıl açılmıştır?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye'nin en uzun nehri hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye'nin en yüksek dağı hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye'nin yüzölçümü en büyük ili hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">İstiklal Marşı'nın yazarı kimdir?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye'nin ilk cumhurbaşkanı kimdir?</span></div>
+          <div class="question-item"><span class="question-text">Kapadokya hangi ildedir?</span></div>
+          <div class="question-item"><span class="question-text">Pamukkale hangi ilimizdedir?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye'nin en büyük gölü hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Çanakkale Savaşı hangi yıllarda yapılmıştır?</span></div>
+          <div class="question-item"><span class="question-text">İstanbul hangi yıllar arasında başkent olmuştur?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye'de kaç il vardır?</span></div>
+          <div class="question-item"><span class="question-text">Ayasofya ilk olarak ne amaçla yapılmıştır?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye'nin en uzun sahil şeridi hangi bölgededir?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye'nin en kuzeyindeki il nedir?</span></div>
+        </div>
+      </div>
+
+      <!-- DÜNYA -->
+      <div class="question-category" id="dunya-cat">
+        <div class="cat-section-header">
+          <h2>🌍 Dünya Hakkında</h2>
+          <button class="btn-game" data-game-mode="dunya-cat">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Dünyanın en büyük kıtası hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">En kalabalık ülke hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Birleşmiş Milletler hangi yıl kurulmuştur?</span></div>
+          <div class="question-item"><span class="question-text">Dünyanın en büyük okyanusu hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">En uzun nehir hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">En yüksek dağ hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">En küçük ülke hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Dünya kaç kıtadan oluşur?</span></div>
+          <div class="question-item"><span class="question-text">En çok konuşulan ana dil hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Özgürlük Heykeli hangi şehirdedir?</span></div>
+          <div class="question-item"><span class="question-text">Dünya'nın uydusu nedir?</span></div>
+          <div class="question-item"><span class="question-text">En soğuk kıta hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Güneş Sistemi'nde kaç gezegen vardır?</span></div>
+          <div class="question-item"><span class="question-text">En büyük çöl hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Dünyada en çok turist çeken ülke hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Kuzey ve Güney Amerika'yı ayıran kanal hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Dünya Sağlık Örgütü'nün kısaltması nedir?</span></div>
+          <div class="question-item"><span class="question-text">En derin okyanus çukuru hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Dünya'nın şekli neye benzetilir?</span></div>
+        </div>
+      </div>
+
+      <!-- TARİH -->
+      <div class="question-category" id="tarih-cat">
+        <div class="cat-section-header">
+          <h2>📜 Tarih</h2>
+          <button class="btn-game" data-game-mode="tarih-cat">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Yazıyı ilk kimler bulmuştur?</span></div>
+          <div class="question-item"><span class="question-text">İlk Çağ hangi olayla başlamıştır?</span></div>
+          <div class="question-item"><span class="question-text">İstanbul'un fethi hangi yıl gerçekleşmiştir?</span></div>
+          <div class="question-item"><span class="question-text">Orta Çağ hangi olayla sona ermiştir?</span></div>
+          <div class="question-item"><span class="question-text">Fransız İhtilali hangi yıl olmuştur?</span></div>
+          <div class="question-item"><span class="question-text">Rönesans hangi ülkede başlamıştır?</span></div>
+          <div class="question-item"><span class="question-text">Sanayi Devrimi ilk hangi ülkede ortaya çıkmıştır?</span></div>
+          <div class="question-item"><span class="question-text">İlk Türk devleti hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Osmanlı Devleti hangi yıl kurulmuştur?</span></div>
+          <div class="question-item"><span class="question-text">Kurtuluş Savaşı hangi yıllar arasında yapılmıştır?</span></div>
+          <div class="question-item"><span class="question-text">Hititlerin başkenti neresidir?</span></div>
+          <div class="question-item"><span class="question-text">Magna Carta hangi ülkede imzalanmıştır?</span></div>
+          <div class="question-item"><span class="question-text">Amerika kıtasını keşfeden kimdir?</span></div>
+          <div class="question-item"><span class="question-text">İlk olimpiyatlar nerede yapılmıştır?</span></div>
+          <div class="question-item"><span class="question-text">Roma İmparatorluğu hangi yıl ikiye ayrılmıştır?</span></div>
+          <div class="question-item"><span class="question-text">Tarihte "Kara Ölüm" olarak bilinen olay nedir?</span></div>
+          <div class="question-item"><span class="question-text">İlk matbaayı kim icat etmiştir?</span></div>
+          <div class="question-item"><span class="question-text">Soğuk Savaş hangi iki blok arasında yaşanmıştır?</span></div>
+          <div class="question-item"><span class="question-text">Lozan Antlaşması hangi yıl imzalanmıştır?</span></div>
+          <div class="question-item"><span class="question-text">Cumhuriyet hangi yıl ilan edilmiştir?</span></div>
+        </div>
+      </div>
+
+      <!-- SPOR -->
+      <div class="question-category" id="spor-cat">
+        <div class="cat-section-header">
+          <h2>⚽ Spor</h2>
+          <button class="btn-game" data-game-mode="spor-cat">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Modern Olimpiyatlar ilk kez hangi yıl yapılmıştır?</span></div>
+          <div class="question-item"><span class="question-text">Futbolda bir takım sahada kaç oyuncuyla yer alır?</span></div>
+          <div class="question-item"><span class="question-text">FIFA Dünya Kupası kaç yılda bir yapılır?</span></div>
+          <div class="question-item"><span class="question-text">Basketbolda pota kaç metre yüksekliktedir?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye'nin en çok şampiyon olan futbol takımı hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Voleybolda bir set kaç sayıda biter?</span></div>
+          <div class="question-item"><span class="question-text">Teniste "Grand Slam" ne anlama gelir?</span></div>
+          <div class="question-item"><span class="question-text">100 metre dünya rekoru kime aittir?</span></div>
+          <div class="question-item"><span class="question-text">Olimpiyat bayrağında kaç halka vardır?</span></div>
+          <div class="question-item"><span class="question-text">Futbolda ofsayt kuralı neyle ilgilidir?</span></div>
+          <div class="question-item"><span class="question-text">Formula 1'de yarışlara ne ad verilir?</span></div>
+          <div class="question-item"><span class="question-text">Bir futbol maçı kaç dakikadır?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye Milli Takımı ilk kez hangi Dünya Kupası'na katılmıştır?</span></div>
+          <div class="question-item"><span class="question-text">Basketbolda bir maç kaç periyottur?</span></div>
+          <div class="question-item"><span class="question-text">En çok olimpiyat madalyası kazanan sporcu kimdir?</span></div>
+          <div class="question-item"><span class="question-text">Halter hangi spor dalına girer?</span></div>
+          <div class="question-item"><span class="question-text">Wimbledon hangi sporla ilgilidir?</span></div>
+          <div class="question-item"><span class="question-text">UEFA'nın açılımı nedir?</span></div>
+          <div class="question-item"><span class="question-text">Maraton koşusu yaklaşık kaç kilometredir?</span></div>
+          <div class="question-item"><span class="question-text">Fair-play ne anlama gelir?</span></div>
+        </div>
+      </div>
+
+      <!-- COĞRAFYA -->
+      <div class="question-category" id="cografya-cat">
+        <div class="cat-section-header">
+          <h2>🗺️ Coğrafya</h2>
+          <button class="btn-game" data-game-mode="cografya-cat">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Ekvator çizgisi Dünya'yı nasıl ikiye ayırır?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye hangi yarımkürede yer alır?</span></div>
+          <div class="question-item"><span class="question-text">Enlem ve boylam neyi belirtir?</span></div>
+          <div class="question-item"><span class="question-text">Haritada ölçek neyi gösterir?</span></div>
+          <div class="question-item"><span class="question-text">İklim ile hava durumu arasındaki fark nedir?</span></div>
+          <div class="question-item"><span class="question-text">Muson iklimi hangi bölgelerde görülür?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye'de Akdeniz ikliminin bitki örtüsü nedir?</span></div>
+          <div class="question-item"><span class="question-text">Delta nedir?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye'de karasal iklim en çok hangi bölgede görülür?</span></div>
+          <div class="question-item"><span class="question-text">Rüzgâr nasıl oluşur?</span></div>
+          <div class="question-item"><span class="question-text">En çok yağış alan iklim hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye'nin en batı noktası neresidir?</span></div>
+          <div class="question-item"><span class="question-text">Kutuplarda neden yerleşme azdır?</span></div>
+          <div class="question-item"><span class="question-text">Göl ile deniz arasındaki fark nedir?</span></div>
+          <div class="question-item"><span class="question-text">Dünya'nın günlük hareketinin sonucu nedir?</span></div>
+          <div class="question-item"><span class="question-text">Türkiye'de en fazla deprem görülen bölge hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Haritada yükselti hangi renkle gösterilir?</span></div>
+          <div class="question-item"><span class="question-text">Tropikal kuşak nerede bulunur?</span></div>
+          <div class="question-item"><span class="question-text">Akarsu rejimi neyi ifade eder?</span></div>
+        </div>
+      </div>
+
+      <!-- BİLİM -->
+      <div class="question-category" id="bilim-cat">
+        <div class="cat-section-header">
+          <h2>🔬 Bilim</h2>
+          <button class="btn-game" data-game-mode="bilim-cat">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">DNA'nın açılımı nedir?</span></div>
+          <div class="question-item"><span class="question-text">Güneş bir yıldız mıdır?</span></div>
+          <div class="question-item"><span class="question-text">Işık hızı yaklaşık kaç km/s'dir?</span></div>
+          <div class="question-item"><span class="question-text">Atomun merkezinde ne bulunur?</span></div>
+          <div class="question-item"><span class="question-text">İnsan kaç duyuyla çevreyi algılar?</span></div>
+          <div class="question-item"><span class="question-text">Yer çekimini kim keşfetmiştir?</span></div>
+          <div class="question-item"><span class="question-text">Su kaç derecede donar?</span></div>
+          <div class="question-item"><span class="question-text">En küçük canlı birimi nedir?</span></div>
+          <div class="question-item"><span class="question-text">Elektriği kim icat etmiştir?</span></div>
+          <div class="question-item"><span class="question-text">Fotosentez nedir?</span></div>
+          <div class="question-item"><span class="question-text">İnsan vücudunda kaç kemik vardır?</span></div>
+          <div class="question-item"><span class="question-text">Beynin görevlerinden biri nedir?</span></div>
+          <div class="question-item"><span class="question-text">Ses boşlukta yayılır mı?</span></div>
+          <div class="question-item"><span class="question-text">Mikroskop ne işe yarar?</span></div>
+          <div class="question-item"><span class="question-text">Dünya'nın kendi ekseni etrafındaki hareketine ne denir?</span></div>
+          <div class="question-item"><span class="question-text">Kimyada pH neyi ölçer?</span></div>
+          <div class="question-item"><span class="question-text">En sert doğal madde nedir?</span></div>
+          <div class="question-item"><span class="question-text">Gökkuşağı nasıl oluşur?</span></div>
+        </div>
+      </div>
+
+      <!-- SANAT -->
+      <div class="question-category" id="sanat-cat">
+        <div class="cat-section-header">
+          <h2>🎨 Sanat</h2>
+          <button class="btn-game" data-game-mode="sanat-cat">🃏 Oyun Modu</button>
+        </div>
+        <div class="question-list">
+          <div class="question-item"><span class="question-text">Mona Lisa tablosunun ressamı kimdir?</span></div>
+          <div class="question-item"><span class="question-text">Heykel, resim, müzik hangi sanat dalına girer?</span></div>
+          <div class="question-item"><span class="question-text">Türk edebiyatında "Saf Şiir" akımının temsilcisi kimdir?</span></div>
+          <div class="question-item"><span class="question-text">Picasso hangi sanat akımının öncüsüdür?</span></div>
+          <div class="question-item"><span class="question-text">Tiyatroda sahne arkasına ne ad verilir?</span></div>
+          <div class="question-item"><span class="question-text">Ebru sanatı nedir?</span></div>
+          <div class="question-item"><span class="question-text">Senfoni hangi sanat dalına aittir?</span></div>
+          <div class="question-item"><span class="question-text">Minyatür sanatı hangi kültüre aittir?</span></div>
+          <div class="question-item"><span class="question-text">Türk sinemasında Yeşilçam neyi ifade eder?</span></div>
+          <div class="question-item"><span class="question-text">Perspektif nedir?</span></div>
+          <div class="question-item"><span class="question-text">Seramik hangi malzemeyle yapılır?</span></div>
+          <div class="question-item"><span class="question-text">Şiirde ölçü ne demektir?</span></div>
+          <div class="question-item"><span class="question-text">Bale hangi ülkeye aittir?</span></div>
+          <div class="question-item"><span class="question-text">Klasik müzikte "nota" neyi ifade eder?</span></div>
+          <div class="question-item"><span class="question-text">Mimar Sinan'ın en ünlü eseri hangisidir?</span></div>
+          <div class="question-item"><span class="question-text">Karikatür neyi amaçlar?</span></div>
+          <div class="question-item"><span class="question-text">Halk müziğinde kullanılan bir çalgı söyleyiniz.</span></div>
+          <div class="question-item"><span class="question-text">Roman nedir?</span></div>
+        </div>
+      </div>
+
+    </div><!-- /questions-section -->
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="simple-footer">
+  <div class="container">
+    <div class="footer-logo">♥ Çift Soruları</div>
+    <p>130 Soru, 7 Kategori — Cevap butonu ile anında öğren</p>
+    <div class="footer-links">
+      <a href="index.html">Anasayfa</a>
+      <a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a>
+    </div>
+    <p class="copyright">&copy; 2026 Çift Soruları</p>
+  </div>
+</footer>
+
+<!-- FLOATING ELEMENTS -->
+<button id="back-to-top" aria-label="Yukarı">↑</button>
+<button id="random-fab" aria-label="Rastgele Soru" style="position:fixed">
+  <span>🎲</span><span class="fab-label">Rastgele</span>
+</button>
+<button id="fav-fab" aria-label="Favorilerim" style="position:fixed">
+  ❤️<span class="fav-badge" style="display:none">0</span>
+</button>
+<div id="favs-panel"></div>
+
+<!-- GAME MODE MODAL -->
+<div id="game-mode-overlay" role="dialog" aria-modal="true">
+  <div id="game-mode-card">
+    <div class="gm-header">
+      <span class="gm-type question" id="gm-type">❓ Soru</span>
+      <button class="gm-close" id="gm-close" aria-label="Kapat">✕</button>
+    </div>
+    <div class="gm-cat" id="gm-cat-name">Genel Kültür</div>
+    <div class="gm-progress"><div class="gm-progress-fill" id="gm-progress-fill" style="width:0%"></div></div>
+    <div class="gm-question entering" id="gm-question">Yükleniyor...</div>
+    <div class="gm-footer">
+      <button class="gm-nav" id="gm-prev" aria-label="Önceki">←</button>
+      <select class="gm-cat-sel" id="gm-cat-select">
+        <option value="all">Tüm Sorular</option>
+        <option value="turkiye-cat">🇹🇷 Türkiye</option>
+        <option value="dunya-cat">🌍 Dünya</option>
+        <option value="tarih-cat">📜 Tarih</option>
+        <option value="spor-cat">⚽ Spor</option>
+        <option value="cografya-cat">🗺️ Coğrafya</option>
+        <option value="bilim-cat">🔬 Bilim</option>
+        <option value="sanat-cat">🎨 Sanat</option>
+      </select>
+      <button class="gm-next" id="gm-next">Sonraki →</button>
+      <button class="gm-shuffle" id="gm-shuffle" aria-label="Karıştır">🔀</button>
+    </div>
+    <div class="gm-counter" id="gm-counter" style="text-align:center;margin-top:.75rem">1 / —</div>
+  </div>
+</div>
+
+<!-- RANDOM MODAL -->
+<div id="random-modal-overlay" role="dialog" aria-modal="true">
+  <div id="random-modal">
+    <div class="modal-header">
+      <span class="modal-title">🎲 Rastgele Soru</span>
+      <button class="modal-close" id="rm-close" aria-label="Kapat">✕</button>
+    </div>
+    <div class="modal-category-badge" id="rm-category">—</div>
+    <div class="modal-question-text" id="rm-question-text">...</div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-next" id="rm-next">🎲 Yeni Soru</button>
+      <button class="modal-btn modal-btn-copy" id="rm-copy">📋 Kopyala</button>
+      <button class="modal-btn modal-btn-whatsapp" id="rm-whatsapp">💬 WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OK mu NOK mu? 32 soru ile birbirinizin sınırlarını keşfedin.">
+  <meta name="theme-color" content="#531553">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>OK mu NOK mu — Çift Soruları</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<div id="toast"></div>
+
+<nav class="navbar" role="navigation">
+  <div class="navbar-wrapper">
+    <a href="index.html" class="navbar-brand"><span class="brand-heart">♥</span> Çift Soruları</a>
+    <ul class="navbar-menu">
+      <li class="has-dropdown">
+        <a href="index.html">Oyunlar</a>
+        <div class="mega-dropdown"><div class="dropdown-content">
+          <a href="ok-nok.html" class="mega-item active"><span class="mega-icon">🤔</span>OK mu NOK mu</a>
+          <a href="kac-kizarsin.html" class="mega-item"><span class="mega-icon">😤</span>Kaç Kızarsın</a>
+          <a href="sevgiliye-sorular.html" class="mega-item"><span class="mega-icon">💕</span>Sevgiliye Sorular</a>
+        </div></div>
+      </li>
+      <li><a href="genel-kultur.html">Genel Kültür</a></li>
+      <li><a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a></li>
+    </ul>
+    <div class="navbar-right">
+      <button id="theme-toggle">☀️ Aydınlık</button>
+      <button class="mobile-toggle" aria-label="Menü"><span class="toggle-line"></span><span class="toggle-line"></span><span class="toggle-line"></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO with SVG scene -->
+<section class="hero-simple">
+  <div class="container">
+    <div class="hero-text">
+      <h1>OK mu <span class="accent">NOK mu?</span></h1>
+      <p class="hero-subtitle">32 soru ile birbirinizin sınırlarını, toleranslarını ve bakış açılarını keşfedin. Her biri tartışma açacak!</p>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem">
+        <button class="btn btn-primary btn-game-mode" data-game-mode="ok-nok">🃏 Oyun Modunda Oyna</button>
+        <button id="random-fab-inline" class="btn btn-secondary" onclick="document.getElementById('random-fab').click()">🎲 Rastgele</button>
+      </div>
+    </div>
+    <!-- SVG: İki Figür Konuşma -->
+    <svg class="page-scene" viewBox="0 0 220 210" fill="none" aria-hidden="true">
+      <ellipse cx="110" cy="115" rx="95" ry="80" fill="rgba(83,21,83,.1)"/>
+      <!-- Left figure -->
+      <path d="M34 82 Q34 60 55 58 Q76 60 76 82" fill="#1a0a1a"/>
+      <circle cx="55" cy="86" r="20" fill="#eddded"/>
+      <ellipse cx="49" cy="87" rx="2.5" ry="2.8" fill="#1a0a1a"/>
+      <ellipse cx="61" cy="87" rx="2.5" ry="2.8" fill="#1a0a1a"/>
+      <path d="M49 95 Q55 100 61 95" stroke="#1a0a1a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="45" cy="93" rx="4.5" ry="3" fill="rgba(255,110,110,.27)"/>
+      <ellipse cx="65" cy="93" rx="4.5" ry="3" fill="rgba(255,110,110,.27)"/>
+      <path d="M32 108 Q34 98 55 98 Q76 98 78 108 L82 165 L28 165 Z" fill="#742174"/>
+      <!-- Speech bubble (left: "OK") -->
+      <rect x="68" y="55" width="46" height="28" rx="10" fill="#531553" stroke="rgba(216,191,216,.3)" stroke-width="1.5"/>
+      <path d="M72 83 L66 92 L78 83 Z" fill="#531553"/>
+      <text x="91" y="74" font-size="13" font-weight="800" fill="#D8BFD8" text-anchor="middle" font-family="system-ui,sans-serif">OK ✓</text>
+      <!-- Right figure -->
+      <path d="M144 80 Q144 58 165 56 Q186 58 186 80" fill="#0e050e"/>
+      <circle cx="165" cy="84" r="22" fill="#f0e2f0"/>
+      <ellipse cx="158" cy="85" rx="2.8" ry="3" fill="#0e050e"/>
+      <ellipse cx="172" cy="85" rx="2.8" ry="3" fill="#0e050e"/>
+      <path d="M158 95 Q165 99 172 95" stroke="#0e050e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M142 108 Q144 96 165 96 Q186 96 188 108 L192 165 L138 165 Z" fill="#531553"/>
+      <!-- Speech bubble (right: "NOK") -->
+      <rect x="106" y="50" width="54" height="28" rx="10" fill="rgba(248,113,113,.18)" stroke="rgba(248,113,113,.3)" stroke-width="1.5"/>
+      <path d="M152 78 L160 90 L148 78 Z" fill="rgba(248,113,113,.18)"/>
+      <text x="133" y="69" font-size="12" font-weight="800" fill="#f87171" text-anchor="middle" font-family="system-ui,sans-serif">NOK ✗</text>
+      <!-- Ground -->
+      <ellipse cx="110" cy="172" rx="88" ry="10" fill="rgba(83,21,83,.2)"/>
+      <!-- Stars -->
+      <text x="18" y="60" font-size="11" fill="rgba(216,191,216,.22)">✦</text>
+      <text x="195" y="48" font-size="9" fill="rgba(216,191,216,.18)">✦</text>
+    </svg>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="section-sm">
+  <div class="container">
+    <div class="spotlight-header" style="margin-bottom:1.5rem">
+      <div>
+        <div class="spotlight-title">🤔 OK mu NOK mu?</div>
+        <div class="spotlight-sub">32 soru · Birbirinizin sınırlarını keşfedin</div>
+      </div>
+      <button class="btn-game btn-game-mode" data-game-mode="ok-nok">🃏 Oyun Modu</button>
+    </div>
+    <div class="question-list" id="ok-nok">
+      <div class="question-item"><span class="question-text">Partnerin eski sevgilisini sosyal medyadan takip ediyor... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partnerinin ayağı kokuyor... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partnerin hep kendi sevdiği yemeği yemek istiyor... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partnerin ekran süresi çok fazla... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partnerin ailesi aşırı muhafazakâr/seküler... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partnerin çok miskin... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partnerin çok sık iş seyahatine çıkıyor... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz öne annesinin oturmasını istiyor... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz yemek masasında annesinin yemeklerini övüyor... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz sadece kendini haklı görüyor... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partnerinin yemek zevki seninle uyuşmuyor... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz aşırı kıskançlık gösteriyor... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz sosyal medya hesabınızı kapatıp ortak açmak istiyor... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz özel günlere çok önem vermiyor... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz eski sevgilisiyle hâlâ arkadaş... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz eski sevgilisine başsağlığı dileyebilir mi... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz ailesine aşırı bağlı... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partnerinizin en yakın arkadaşı karşı cins... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz haftanın beş günü arkadaşlarıyla görüşmek istiyor... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz her şeyi kontrol etmek isteyen biri... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz sosyal medyada aktif birisi... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz sosyal medyadan karşı cins influencer takip edebilir... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz kız kıza / erkek erkeğe tatile çıkabilir... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz gece geç saatlere kadar dışarıda kalabilir... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz sizden az kazanabilir... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz ünlüler hakkında "çok güzel/yakışıklı" yorumu yapabilir... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz sosyal medyada bir kadının fotoğrafını beğenebilir... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz kariyer için başka bir şehire taşınabilir... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz spor salonunda karşı cins PT ile çalışabilir... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz karşı cinse iltifat edebilir... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz karşı cins bir profesyonele masaj yaptırabilir... ok mu nok mu?</span></div>
+      <div class="question-item"><span class="question-text">Partneriniz önceki ilişkilerinden bahsedebilir... ok mu nok mu?</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="simple-footer">
+  <div class="container">
+    <div class="footer-logo">♥ Çift Soruları</div>
+    <div class="footer-links">
+      <a href="index.html">Anasayfa</a>
+      <a href="kac-kizarsin.html">Kaç Kızarsın</a>
+      <a href="sevgiliye-sorular.html">Sevgiliye Sorular</a>
+      <a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a>
+    </div>
+    <p class="copyright">&copy; 2026 Çift Soruları</p>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Yukarı">↑</button>
+<button id="random-fab" aria-label="Rastgele Soru"><span>🎲</span><span class="fab-label">Rastgele</span></button>
+<button id="fav-fab" aria-label="Favorilerim">❤️<span class="fav-badge" style="display:none">0</span></button>
+<div id="favs-panel"></div>
+
+<div id="game-mode-overlay" role="dialog" aria-modal="true">
+  <div id="game-mode-card">
+    <div class="gm-header">
+      <span class="gm-type question" id="gm-type">❓ Soru</span>
+      <button class="gm-close" id="gm-close">✕</button>
+    </div>
+    <div class="gm-cat" id="gm-cat-name">OK mu NOK mu</div>
+    <div class="gm-progress"><div class="gm-progress-fill" id="gm-progress-fill" style="width:0%"></div></div>
+    <div class="gm-question entering" id="gm-question">Yükleniyor...</div>
+    <div class="gm-footer">
+      <button class="gm-nav" id="gm-prev">←</button>
+      <select class="gm-cat-sel" id="gm-cat-select"><option value="ok-nok">OK mu NOK mu</option></select>
+      <button class="gm-next" id="gm-next">Sonraki →</button>
+      <button class="gm-shuffle" id="gm-shuffle">🔀</button>
+    </div>
+    <div class="gm-counter" id="gm-counter">1 / —</div>
+  </div>
+</div>
+
+<div id="random-modal-overlay" role="dialog" aria-modal="true">
+  <div id="random-modal">
+    <div class="modal-header">
+      <span class="modal-title">🎲 Rastgele Soru</span>
+      <button class="modal-close" id="rm-close">✕</button>
+    </div>
+    <div class="modal-category-badge" id="rm-category">—</div>
+    <div class="modal-question-text" id="rm-question-text">...</div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-next" id="rm-next">🎲 Yeni</button>
+      <button class="modal-btn modal-btn-copy" id="rm-copy">📋 Kopyala</button>
+      <button class="modal-btn modal-btn-whatsapp" id="rm-whatsapp">💬 WA</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

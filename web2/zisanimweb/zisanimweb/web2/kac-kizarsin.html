@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kaç Kızarsın? 15 senaryo ile tepkilerinizi keşfedin.">
+  <meta name="theme-color" content="#531553">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Kaç Kızarsın — Çift Soruları</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<div id="toast"></div>
+
+<nav class="navbar" role="navigation">
+  <div class="navbar-wrapper">
+    <a href="index.html" class="navbar-brand"><span class="brand-heart">♥</span> Çift Soruları</a>
+    <ul class="navbar-menu">
+      <li class="has-dropdown">
+        <a href="index.html">Oyunlar</a>
+        <div class="mega-dropdown"><div class="dropdown-content">
+          <a href="ok-nok.html" class="mega-item"><span class="mega-icon">🤔</span>OK mu NOK mu</a>
+          <a href="kac-kizarsin.html" class="mega-item active"><span class="mega-icon">😤</span>Kaç Kızarsın</a>
+          <a href="sevgiliye-sorular.html" class="mega-item"><span class="mega-icon">💕</span>Sevgiliye Sorular</a>
+        </div></div>
+      </li>
+      <li><a href="genel-kultur.html">Genel Kültür</a></li>
+      <li><a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a></li>
+    </ul>
+    <div class="navbar-right">
+      <button id="theme-toggle">☀️ Aydınlık</button>
+      <button class="mobile-toggle" aria-label="Menü"><span class="toggle-line"></span><span class="toggle-line"></span><span class="toggle-line"></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-simple">
+  <div class="container">
+    <div class="hero-text">
+      <h1>Kaç <span class="accent">Kızarsın?</span></h1>
+      <p class="hero-subtitle">15 senaryo, 1'den 10'a kızgınlık puanı. Tepkileriniz birbirini ne kadar yansıtıyor?</p>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem">
+        <button class="btn btn-primary btn-game-mode" data-game-mode="kac-kizarsin">🃏 Oyun Modunda Oyna</button>
+      </div>
+    </div>
+    <!-- SVG: İki figür karşılıklı tepki veriyor -->
+    <svg class="page-scene" viewBox="0 0 220 210" fill="none" aria-hidden="true">
+      <ellipse cx="110" cy="120" rx="95" ry="78" fill="rgba(83,21,83,.1)"/>
+      <!-- Anger meter in center -->
+      <rect x="88" y="75" width="44" height="55" rx="10" fill="rgba(83,21,83,.35)" stroke="rgba(216,191,216,.25)" stroke-width="1.5"/>
+      <rect x="93" y="95" width="34" height="30" rx="5" fill="rgba(248,113,113,.22)"/>
+      <text x="110" y="115" font-size="18" fill="#f87171" text-anchor="middle" font-family="system-ui,sans-serif">😤</text>
+      <text x="110" y="90" font-size="9" font-weight="700" fill="rgba(216,191,216,.6)" text-anchor="middle" font-family="system-ui,sans-serif">1-10</text>
+      <!-- Left figure (calm) -->
+      <path d="M28 78 Q28 57 50 55 Q72 57 72 78" fill="#1a0a1a"/>
+      <circle cx="50" cy="83" r="20" fill="#eddded"/>
+      <ellipse cx="44" cy="83" rx="2.5" ry="2.5" fill="#1a0a1a"/>
+      <ellipse cx="56" cy="83" rx="2.5" ry="2.5" fill="#1a0a1a"/>
+      <path d="M44 91 Q50 97 56 91" stroke="#1a0a1a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M28 105 Q30 96 50 96 Q70 96 72 105 L76 163 L24 163 Z" fill="#742174"/>
+      <!-- Right figure (heating up) -->
+      <path d="M148 75 Q148 52 170 50 Q192 52 192 75" fill="#0e050e"/>
+      <circle cx="170" cy="80" r="22" fill="#f5d5d5"/>
+      <ellipse cx="163" cy="80" rx="2.8" ry="2.5" fill="#0e050e"/>
+      <ellipse cx="177" cy="80" rx="2.8" ry="2.5" fill="#0e050e"/>
+      <!-- Angry eyebrows -->
+      <path d="M160 73 Q163 70 167 73" stroke="#0e050e" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M173 73 Q177 70 180 73" stroke="#0e050e" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- Angry mouth -->
+      <path d="M163 90 Q170 85 177 90" stroke="#0e050e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="158" cy="85" rx="5" ry="3.5" fill="rgba(255,90,90,.35)"/>
+      <ellipse cx="182" cy="85" rx="5" ry="3.5" fill="rgba(255,90,90,.35)"/>
+      <path d="M148 104 Q150 92 170 92 Q190 92 192 104 L196 163 L144 163 Z" fill="#531553"/>
+      <!-- Steam lines from angry figure -->
+      <path d="M186 62 Q189 55 186 48" stroke="rgba(248,113,113,.45)" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M192 66 Q196 59 193 52" stroke="rgba(248,113,113,.35)" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- Ground -->
+      <ellipse cx="110" cy="170" rx="88" ry="10" fill="rgba(83,21,83,.2)"/>
+      <text x="16" y="55" font-size="11" fill="rgba(216,191,216,.2)">✦</text>
+      <text x="200" y="45" font-size="9" fill="rgba(216,191,216,.16)">✦</text>
+    </svg>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="section-sm">
+  <div class="container">
+    <div class="spotlight-header" style="margin-bottom:1.5rem">
+      <div>
+        <div class="spotlight-title">😤 Kaç Kızarsın? (1-10)</div>
+        <div class="spotlight-sub">15 senaryo · Tepkilerinizi keşfet</div>
+      </div>
+      <button class="btn-game btn-game-mode" data-game-mode="kac-kizarsin">🃏 Oyun Modu</button>
+    </div>
+    <div class="question-list" id="kac-kizarsin">
+      <div class="question-item"><span class="question-text">Başkaları için planınızı iptal ediyor</span></div>
+      <div class="question-item"><span class="question-text">Senden izinsiz küs olduğun arkadaşlarınla görüşüyor</span></div>
+      <div class="question-item"><span class="question-text">Kafede random bir kızla sohbet ediyor</span></div>
+      <div class="question-item"><span class="question-text">Eski sevgilisini stalklarken yakaladın</span></div>
+      <div class="question-item"><span class="question-text">Habersiz ortak arkadaşlarla görüşüyor</span></div>
+      <div class="question-item"><span class="question-text">Gece arkadaşlarıyla çıkınca şarjı bitiyor</span></div>
+      <div class="question-item"><span class="question-text">Bir plan yaparken sana haber vermiyor</span></div>
+      <div class="question-item"><span class="question-text">Sana sormadan yemeğinden alıyor</span></div>
+      <div class="question-item"><span class="question-text">Değer verdiğin bir eşyayı hor kullanıyor</span></div>
+      <div class="question-item"><span class="question-text">Önemli bir işin varken sürekli arıyor</span></div>
+      <div class="question-item"><span class="question-text">Dışardayken hiç aramıyor</span></div>
+      <div class="question-item"><span class="question-text">Arkadaş ortamında soğuk davranıyor</span></div>
+      <div class="question-item"><span class="question-text">Ortak kararlarda tek başına karar alıyor</span></div>
+      <div class="question-item"><span class="question-text">Ortak birikiminizden sormadan harcıyor</span></div>
+      <div class="question-item"><span class="question-text">Ortak ortama haberin olmadan karşı cins arkadaşları geliyor</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="simple-footer">
+  <div class="container">
+    <div class="footer-logo">♥ Çift Soruları</div>
+    <div class="footer-links">
+      <a href="index.html">Anasayfa</a>
+      <a href="ok-nok.html">OK mu NOK mu</a>
+      <a href="sevgiliye-sorular.html">Sevgiliye Sorular</a>
+      <a href="cesaret-dogruluk.html">Cesaret &amp; Doğruluk</a>
+    </div>
+    <p class="copyright">&copy; 2026 Çift Soruları</p>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Yukarı">↑</button>
+<button id="random-fab" aria-label="Rastgele Soru"><span>🎲</span><span class="fab-label">Rastgele</span></button>
+<button id="fav-fab" aria-label="Favorilerim">❤️<span class="fav-badge" style="display:none">0</span></button>
+<div id="favs-panel"></div>
+
+<div id="game-mode-overlay" role="dialog" aria-modal="true">
+  <div id="game-mode-card">
+    <div class="gm-header"><span class="gm-type question" id="gm-type">❓ Soru</span><button class="gm-close" id="gm-close">✕</button></div>
+    <div class="gm-cat" id="gm-cat-name">Kaç Kızarsın</div>
+    <div class="gm-progress"><div class="gm-progress-fill" id="gm-progress-fill" style="width:0%"></div></div>
+    <div class="gm-question entering" id="gm-question">Yükleniyor...</div>
+    <div class="gm-footer">
+      <button class="gm-nav" id="gm-prev">←</button>
+      <select class="gm-cat-sel" id="gm-cat-select"><option value="kac-kizarsin">Kaç Kızarsın</option></select>
+      <button class="gm-next" id="gm-next">Sonraki →</button>
+      <button class="gm-shuffle" id="gm-shuffle">🔀</button>
+    </div>
+    <div class="gm-counter" id="gm-counter">1 / —</div>
+  </div>
+</div>
+<div id="random-modal-overlay" role="dialog" aria-modal="true">
+  <div id="random-modal">
+    <div class="modal-header"><span class="modal-title">🎲 Rastgele Soru</span><button class="modal-close" id="rm-close">✕</button></div>
+    <div class="modal-category-badge" id="rm-category">—</div>
+    <div class="modal-question-text" id="rm-question-text">...</div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-next" id="rm-next">🎲 Yeni</button>
+      <button class="modal-btn modal-btn-copy" id="rm-copy">📋 Kopyala</button>
+      <button class="modal-btn modal-btn-whatsapp" id="rm-whatsapp">💬 WA</button>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

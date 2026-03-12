@@ -1,0 +1,17 @@
+{
+  "name": "Çift Soruları",
+  "short_name": "ÇiftSoru",
+  "description": "Çiftler için sorular ve oyunlar — birbirinizi keşfedin",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#531553",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
