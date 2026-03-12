@@ -459,9 +459,163 @@
     0:['🤍 Tamamlayıcı Zıtlar','Farklılıklarınız sizi daha güçlü kılabilir — açık iletişim şart!']
   };
 
+  const signEmoji = {
+    koc:'♈',boga:'♉',ikizler:'♊',yengec:'♋',aslan:'♌',basak:'♍',
+    terazi:'♎',akrep:'♏',yay:'♐',oglak:'♑',kova:'♒',balik:'♓'
+  };
+  const signName = {
+    koc:'Koç',boga:'Boğa',ikizler:'İkizler',yengec:'Yengeç',
+    aslan:'Aslan',basak:'Başak',terazi:'Terazi',akrep:'Akrep',
+    yay:'Yay',oglak:'Oğlak',kova:'Kova',balik:'Balık'
+  };
+
+  /* Türkçe günlük yorum havuzu — her tıklamada farklı metin */
+  const signHoroscopes = {
+    koc: [
+      'Bugün güçlü bir enerjiyle dolup taşıyorsunuz. Uzun süredir ertelediğiniz kararı almak için tam zamanı.',
+      'Öne çıkma ihtiyacı hissediyorsunuz. Liderlik vasıflarınızı ön plana çıkarın, çevrenizdekiler sizi dinlemeye hazır.',
+      'İçinizdeki ateş bugün özellikle parlıyor. Aşkta cesur adımlar atmak sizi ödüllendirecek.',
+      'Beklediğiniz fırsat kapınızı çalıyor. Düşünmeden değil, hissederek hareket edin bugün.',
+      'Enerjinizi doğru kanalize ederseniz bugün mucizeler yaratabilirsiniz. Hedeflerinize odaklanın.'
+    ],
+    boga: [
+      'Sabır ve kararlılığınız bugün meyvelerini veriyor. Maddi konularda olumlu gelişmeler kapıda.',
+      'Güzellik ve lükse olan tutkunuz bugün dorukta. Sevdiğiniz biriyle özel bir an paylaşın.',
+      'Bugün sadık kişiliğiniz ön plana çıkıyor. Ektiğiniz tohumlar filizlenmeye başlıyor.',
+      'Huzur ve istikrar arayışınız sizi doğru yerlere götürüyor. İlişkilerinizde derinlik kazanıyorsunuz.',
+      'Dokunsal zevkleriniz bugün canlanıyor. Kendinizi şımartmak için harika bir gün.'
+    ],
+    ikizler: [
+      'Zihinsel merakınız zirveye çıkıyor. Yeni fikirleri denemek için cesaret buluyorsunuz bugün.',
+      'İletişim yeteneğiniz bugün en güçlü halinizde. Söylemek istediklerinizi açıkça ifade edin.',
+      'Sosyal enerji yüksek, yeni tanışmalar bereketli olabilir. Konuşmaya açık olun.',
+      'Merak duygunuz sizi heyecan verici keşiflere sürüklüyor. Aklınızın derin köşelerini dinleyin.',
+      'Uyum yeteneğiniz bugün eşsiz. İki farklı dünyayı bir arada götürebilirsiniz.'
+    ],
+    yengec: [
+      'Sezgileriniz bugün son derece güçlü. İçinizden gelen sesi dinleyin, yanıltmaz.',
+      'Sevdiklerinize karşı şefkatiniz bugün özellikle derin. Duygusal bağlarınızı güçlendirin.',
+      'Ev ve aile konularında olumlu bir rüzgar esiyor. Yakınlarınızla kaliteli an paylaşın.',
+      'Duygusal açıdan hassas bir gün. Kendinize nazik davranın, sınırlarınızı koruyun.',
+      'Koruyucu yapınız bugün çevrenizdekilere güven veriyor. Sevginin enerjisi etrafınızı sarıyor.'
+    ],
+    aslan: [
+      'Bugün sahneye çıkma zamanı! Parlayan karizmanızla çevrenizi büyülüyorsunuz.',
+      'Yaratıcılığınız patlamaya hazır. Sanatsal veya ifadesel bir şeyler yapın bugün.',
+      'Liderlik doğanız bugün tam anlamıyla ortaya çıkıyor. Öne geçin, o koltuk size ait.',
+      'Kalbinizdeki asalet bugün her halınızdan belli. Sevdiklerinize olan bağlılığınız güçleniyor.',
+      'Güneş sizin için parlıyor bugün. Cömertliğiniz ve sıcaklığınız herkesi etkiliyor.'
+    ],
+    basak: [
+      'Dikkat ve özen gerektiren bir gün. Detaylar büyük farklar yaratıyor bugün.',
+      'Analitik zekanız zirvede. Karmaşık sorunları çözme konusunda takdire değer bir başarı yakalayacaksınız.',
+      'Sağlık ve rutine verdiğiniz önem bugün size huzur getiriyor. Küçük adımlar büyük değişimler yaratır.',
+      'Yardımsever doğanız bugün parılıyor. Birileri size ihtiyaç duyuyor, fark edeceksiniz.',
+      'Mükemmeliyetçi yanınız bugün sizi öne taşıyor. Her şeyi yerli yerine oturtuyorsunuz.'
+    ],
+    terazi: [
+      'Denge ve uyum arayışınız bugün somut karşılık buluyor. İlişkilerinizde güzel bir denge kuruyorsunuz.',
+      'Estetik duyarlılığınız bugün zirveye çıkıyor. Güzel şeyler size ilham veriyor.',
+      'Adalet duygunuz bugün rehberiniz. Zor kararlarınızı yüreğinizle ve aklınızla birlikte alın.',
+      'Romantizm havasında bir gün sizi bekliyor. Partnerinizle kaliteli zaman geçirin.',
+      'Diplomatik yetenekleriniz bugün parlıyor. Çatışmaları uyum içinde çözüyorsunuz.'
+    ],
+    akrep: [
+      'Derin sezgileriniz bugün gerçekleri gün yüzüne çıkarıyor. Güvendiğiniz içgüdülerinizi takip edin.',
+      'Tutkunuz ve kararlılığınız bugün güçlü. İstediğiniz şeyin peşine düşün.',
+      'Gizemli havanız insanları size çekiyor. Duygusal derinliğiniz bir güç kaynağı.',
+      'Dönüşüm enerjisi üzerinizde yoğun. Bırakmanız gerekenleri serbest bırakın.',
+      'İçgüdüsel bilgeliğiniz bugün size rehberlik ediyor. Yüzeyin altına bakın, asıl gerçek orada.'
+    ],
+    yay: [
+      'Özgürlük ve macera ruhu içinizde kabarıyor. Yeni ufuklar sizi davet ediyor.',
+      'Optimizminiz bugün bulaşıcı. Çevrenizdekilere ilham kaynağı oluyorsunuz.',
+      'Felsefi düşünceleriniz yoğunlaşıyor. Hayatın büyük sorularını bugün içinizde hissediyorsunuz.',
+      'Yeni yerler, yeni deneyimler… Maceraya atılmak için cesaretiniz bugün zirveye çıkıyor.',
+      'Dürüstlüğünüz ve açık yürekliliğiniz bugün size güven kazandırıyor. Gerçeği söylemekten çekinmeyin.'
+    ],
+    oglak: [
+      'Sabır ve azminiz bugün meyvelerini veriyor. Uzun vadeli hedeflerinize emin adımlarla ilerliyorsunuz.',
+      'Sorumluluk duygunuz bugün size saygınlık kazandırıyor. Güvenilirliğiniz paha biçilemez.',
+      'Kariyer konularında olumlu gelişmeler var. Kontrolü elinizde tutun, başarı yakın.',
+      'Pratik zekanız bugün çözüm bulmanıza yardımcı oluyor. Adım adım, taş taş örüyorsunuz.',
+      'Disiplin ve çalışkanlığınız bugün çevrenize örnek oluyor. Hedefe kilitli kalın.'
+    ],
+    kova: [
+      'Yenilikçi fikirleriniz bugün parlıyor. Alışılmışın dışına çıkmaktan çekinmeyin.',
+      'İnsancıl yanınız bugün ön plana çıkıyor. Kolektif faydayı düşünen kararlar alıyorsunuz.',
+      'Bağımsız ruhunuz bugün özgürce dolaşıyor. Kendi yolunuzu çizin, iz sürücüler izlesin.',
+      'Teknoloji ve sanat arasındaki köprüyü siz kuruyorsunuz bugün. Yaratıcılığınız sınır tanımıyor.',
+      'Geleceğe bakışınız bugün netleşiyor. Devrimci düşünceleriniz çevrenizi etkiliyor.'
+    ],
+    balik: [
+      'Sezgileriniz bugün çok güçlü. Hayal gücünüz gerçekleştirebileceğiniz bir vizyona dönüşüyor.',
+      'Empati yeteneğiniz bugün zirveye çıkıyor. Çevrenizdekiler sizi anlayan biri olarak görüyor.',
+      'Yaratıcılık dalgası sizi etkiliyor. Sanatsal bir şeyler yaratmak için harika bir gün.',
+      'Romantik ruhunuz bugün herkese bulaşıyor. Aşkı hayatınızın her alanında hissediyorsunuz.',
+      'Mistik bir his içinizi sarıyor. Rüyalarınız ve sezgileriniz bugün özellikle anlamlı.'
+    ]
+  };
+
+  const _moods    = ['Romantik 💕','Enerjik ⚡','Sakin 😌','Heyecanlı 🌟','Tutkulu 🔥','Mutlu 😊','Meraklı 🔍','Oyuncu 🎭','Özgüvenli 💪','Sezgisel 🔮','Yaratıcı 🎨','İyimser ☀️'];
+  const _colors   = ['Mor','Kırmızı','Mavi','Yeşil','Altın','Pembe','Turuncu','Lacivert','Gümüş','Bordo','Turkuaz','Lila'];
+  const _signKeys = ['koc','boga','ikizler','yengec','aslan','basak','terazi','akrep','yay','oglak','kova','balik'];
+
+  function _rnd(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function getRandomDailyData(turkSign) {
+    const filtered = _signKeys.filter(k => k !== turkSign);
+    return {
+      mood:          _rnd(_moods),
+      color:         _rnd(_colors),
+      lucky_number:  Math.floor(Math.random() * 90) + 1,
+      compatibility: signName[_rnd(filtered)]
+    };
+  }
+
   function getZodiacLabel(score) {
     const key = parseInt(Object.keys(zodiacLabels).sort((a,b)=>b-a).find(k => score >= k));
     return zodiacLabels[key] || zodiacLabels[0];
+  }
+
+  /* Cinsiyet bazlı enerji modifiyesi — her burç erkek/kız farklı */
+  const genderMod = {
+    koc:     {kiz:3, erkek:5}, boga:    {kiz:5, erkek:2},
+    ikizler: {kiz:2, erkek:4}, yengec:  {kiz:5, erkek:2},
+    aslan:   {kiz:3, erkek:5}, basak:   {kiz:4, erkek:3},
+    terazi:  {kiz:4, erkek:3}, akrep:   {kiz:4, erkek:4},
+    yay:     {kiz:2, erkek:4}, oglak:   {kiz:3, erkek:4},
+    kova:    {kiz:3, erkek:3}, balik:   {kiz:5, erkek:2}
+  };
+
+  function getDailyScore(s1, g1, s2, g2) {
+    const base   = zodiacData[s1]?.[s2] || zodiacData[s2]?.[s1] || 70;
+    const today  = new Date();
+    const day    = Math.floor((today - new Date(today.getFullYear(),0,0)) / 86400000);
+    const i1     = _signKeys.indexOf(s1), i2 = _signKeys.indexOf(s2);
+    const dailyV = ((day * 7 + i1 * 13 + i2 * 11) % 21) - 10; /* -10..+10, her gün değişir */
+    const gBonus = (genderMod[s1]?.[g1] || 0) + (genderMod[s2]?.[g2] || 0);
+    return Math.min(99, Math.max(25, base + gBonus + dailyV));
+  }
+
+  function renderSignCard(sign, gender) {
+    const d      = getRandomDailyData(sign);
+    const text   = _rnd(signHoroscopes[sign] || ['Bugün enerjiniz yoğun ve odaklı.']);
+    const gIcon  = gender === 'erkek' ? '👨' : '👩';
+    const gLabel = gender === 'erkek' ? 'Erkek' : 'Kız';
+    return `
+      <div class="zodiac-sign-card">
+        <div class="zsc-header">
+          <span class="zsc-emoji">${signEmoji[sign]}</span>
+          <strong>${gIcon} ${signName[sign]}</strong>
+          <span class="zsc-source">${gLabel}</span>
+        </div>
+        <div class="zsc-row"><span>Bugünkü Ruh Hali</span><b>${d.mood}</b></div>
+        <div class="zsc-row"><span>Şanslı Renk</span><b>${d.color}</b></div>
+        <div class="zsc-row"><span>Şanslı Sayı</span><b>${d.lucky_number}</b></div>
+        <div class="zsc-row"><span>Uyumlu Burç (bugün)</span><b>${d.compatibility}</b></div>
+        <p class="zsc-horoscope">${text}</p>
+      </div>`;
   }
 
   const z1 = document.getElementById('zodiac-sel-1');
@@ -473,20 +627,40 @@
   const zDesc = document.getElementById('zodiac-desc');
   const zHearts = document.getElementById('zodiac-hearts');
 
+  let gender1 = 'kiz', gender2 = 'erkek';
+
+  document.querySelectorAll('.gender-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.for;
+      document.querySelectorAll(`.gender-btn[data-for="${target}"]`).forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (target === '1') gender1 = btn.dataset.gender;
+      else                gender2 = btn.dataset.gender;
+    });
+  });
+
   if (zBtn && z1 && z2) {
     zBtn.addEventListener('click', () => {
       const s1 = z1.value, s2 = z2.value;
       if (!s1 || !s2) { toast('Lütfen iki burç seçin'); return; }
-      const pct = zodiacData[s1]?.[s2] || zodiacData[s2]?.[s1] || 70;
+
+      /* Uyum skoru — cinsiyet + günlük varyasyon */
+      const pct = getDailyScore(s1, gender1, s2, gender2);
       const [lbl, desc] = getZodiacLabel(pct);
       if (zScore) zScore.textContent = pct + '%';
-      if (zLbl) zLbl.textContent = lbl;
-      if (zDesc) zDesc.textContent = desc;
+      if (zLbl)   zLbl.textContent   = lbl;
+      if (zDesc)  zDesc.textContent  = desc;
       if (zHearts) {
         const filled = Math.round(pct / 10);
-        zHearts.innerHTML = Array.from({length:10}, (_,i) => `<span>${i < filled ? '♥' : '♡'}</span>`).join('');
+        zHearts.innerHTML = Array.from({length:10},(_,i)=>`<span>${i<filled?'♥':'♡'}</span>`).join('');
       }
       if (zResult) zResult.classList.add('show');
+
+      /* Günlük enerji — yerel rastgele yorum */
+      const apiInfo = document.getElementById('zodiac-api-info');
+      if (!apiInfo) return;
+      apiInfo.style.display = 'grid';
+      apiInfo.innerHTML = renderSignCard(s1, gender1) + renderSignCard(s2, gender2);
     });
   }
 

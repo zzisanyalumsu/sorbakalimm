@@ -236,6 +236,11 @@ body::before{
 /* ── ZODIAC ──────────────────────────────── */
 .zodiac-section{background:var(--card);border:1px solid var(--b);border-radius:22px;padding:2.2rem;text-align:center}
 .zodiac-grid{display:flex;gap:.75rem;align-items:center;justify-content:center;flex-wrap:wrap;margin:1.5rem 0 1.3rem}
+.zodiac-person{display:flex;flex-direction:column;gap:.5rem;align-items:center}
+.gender-toggle{display:flex;gap:.3rem}
+.gender-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45);padding:.3rem .72rem;border-radius:100px;font-size:.73rem;cursor:pointer;transition:var(--t1);font-family:'Space Grotesk',sans-serif;line-height:1.4}
+.gender-btn.active{background:var(--p);border-color:var(--p);color:#fff;font-weight:600}
+.gender-btn:hover:not(.active){border-color:rgba(216,191,216,.3);color:rgba(255,255,255,.7)}
 .zodiac-select{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);color:#fff;padding:.58rem 1rem;border-radius:11px;font-size:.87rem;cursor:pointer;outline:none;transition:var(--t1);-webkit-appearance:none;appearance:none;min-width:140px;font-family:'Space Grotesk',sans-serif}
 .zodiac-select option{background:#160816}
 .zodiac-select:focus{border-color:rgba(216,191,216,.38)}
@@ -349,7 +354,19 @@ body::before{
 .footer-links a{color:rgba(255,255,255,.35);font-size:.84rem;transition:var(--t1);font-family:'Space Grotesk',sans-serif}
 .footer-links a:hover{color:#fff}
 .copyright{font-size:.72rem;color:rgba(255,255,255,.2)}
-
+/* ── ZODIAC API CARDS ────────────────────────── */
+.zodiac-api-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1.25rem;text-align:left}
+.zodiac-api-loading{grid-column:1/-1;text-align:center;color:rgba(255,255,255,.38);font-size:.83rem;padding:.75rem 0}
+.zodiac-sign-card{background:rgba(83,21,83,.18);border:1px solid rgba(216,191,216,.12);border-radius:14px;padding:.95rem 1rem}
+.zsc-header{display:flex;align-items:center;gap:.4rem;margin-bottom:.65rem}
+.zsc-emoji{font-size:1.2rem}
+.zsc-header strong{font-family:'Outfit',sans-serif;font-weight:700;color:#fff;font-size:.9rem;flex:1}
+.zsc-source{font-size:.58rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--p3);background:rgba(83,21,83,.35);padding:.15rem .45rem;border-radius:100px;border:1px solid rgba(216,191,216,.12)}
+.zsc-row{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;padding:.28rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.zsc-row span{color:rgba(255,255,255,.38)}
+.zsc-row b{color:rgba(255,255,255,.8);font-weight:600;text-align:right;max-width:55%}
+.zsc-horoscope{margin-top:.62rem;font-size:.75rem;color:rgba(255,255,255,.42);line-height:1.55;font-style:italic}
+@media(max-width:600px){.zodiac-api-info{grid-template-columns:1fr}}
 /* ── ANIMATIONS ──────────────────────────── */
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeSlide{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}

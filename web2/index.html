@@ -156,6 +156,104 @@
   </div>
 </section>
 
+<!-- ZODIAC + LOVE LANGUAGE -->
+<section class="section">
+  <div class="container">
+    <div class="section-header center">
+      <span class="section-label">Testler</span>
+      <h2>Kendinizi Keşfedin</h2>
+      <p>Burç uyumu ve aşk dili — birbirinizi daha iyi anlayın</p>
+    </div>
+    <div class="bento bento-2">
+
+      <!-- ZODIAC -->
+      <div class="zodiac-section">
+        <span class="section-label" style="display:inline-block;margin-bottom:.6rem">✨ Burç Uyumu</span>
+        <h3 style="font-family:'Outfit',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;margin:.5rem 0 .3rem">İkiniz Ne Kadar Uyumlusunuz?</h3>
+        <p style="color:rgba(255,255,255,.42);font-size:.87rem">Burçlarınızı seçin, anında öğrenin</p>
+        <div class="zodiac-grid">
+          <div class="zodiac-person">
+            <select class="zodiac-select" id="zodiac-sel-1">
+              <option value="">Senin burcun</option>
+              <option value="koc">♈ Koç</option>
+              <option value="boga">♉ Boğa</option>
+              <option value="ikizler">♊ İkizler</option>
+              <option value="yengec">♋ Yengeç</option>
+              <option value="aslan">♌ Aslan</option>
+              <option value="basak">♍ Başak</option>
+              <option value="terazi">♎ Terazi</option>
+              <option value="akrep">♏ Akrep</option>
+              <option value="yay">♐ Yay</option>
+              <option value="oglak">♑ Oğlak</option>
+              <option value="kova">♒ Kova</option>
+              <option value="balik">♓ Balık</option>
+            </select>
+            <div class="gender-toggle">
+              <button class="gender-btn active" data-gender="kiz" data-for="1">👩 Kız</button>
+              <button class="gender-btn" data-gender="erkek" data-for="1">👨 Erkek</button>
+            </div>
+          </div>
+          <span class="zodiac-sep">♥</span>
+          <div class="zodiac-person">
+            <select class="zodiac-select" id="zodiac-sel-2">
+              <option value="">Partnerinin burcu</option>
+              <option value="koc">♈ Koç</option>
+              <option value="boga">♉ Boğa</option>
+              <option value="ikizler">♊ İkizler</option>
+              <option value="yengec">♋ Yengeç</option>
+              <option value="aslan">♌ Aslan</option>
+              <option value="basak">♍ Başak</option>
+              <option value="terazi">♎ Terazi</option>
+              <option value="akrep">♏ Akrep</option>
+              <option value="yay">♐ Yay</option>
+              <option value="oglak">♑ Oğlak</option>
+              <option value="kova">♒ Kova</option>
+              <option value="balik">♓ Balık</option>
+            </select>
+            <div class="gender-toggle">
+              <button class="gender-btn" data-gender="kiz" data-for="2">👩 Kız</button>
+              <button class="gender-btn active" data-gender="erkek" data-for="2">👨 Erkek</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="zodiac-btn" style="margin:0 auto">✨ Uyumu Hesapla</button>
+        <div class="zodiac-result" id="zodiac-result">
+          <span class="zodiac-score" id="zodiac-score">0%</span>
+          <div class="zodiac-hearts" id="zodiac-hearts"></div>
+          <div class="zodiac-lbl" id="zodiac-lbl"></div>
+          <p class="zodiac-desc" id="zodiac-desc"></p>
+          <div class="zodiac-api-info" id="zodiac-api-info" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- LOVE LANGUAGE QUIZ -->
+      <div class="quiz-section">
+        <span class="section-label" style="display:inline-block;margin-bottom:.6rem">💌 Test</span>
+        <h3 style="font-family:'Outfit',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;margin:.5rem 0 .3rem">Aşk Dili Testim</h3>
+        <p style="color:rgba(255,255,255,.42);font-size:.87rem;margin-bottom:1.2rem">5 soruda senin aşk dilini bulalım</p>
+        <div class="quiz-progress">
+          <div class="quiz-dot active"></div>
+          <div class="quiz-dot"></div>
+          <div class="quiz-dot"></div>
+          <div class="quiz-dot"></div>
+          <div class="quiz-dot"></div>
+        </div>
+        <div id="ll-quiz-wrap">
+          <div class="quiz-q" id="ll-question">Yükleniyor...</div>
+          <div class="quiz-options" id="ll-options"></div>
+        </div>
+        <div class="quiz-result" id="ll-result">
+          <span class="quiz-result-icon" id="ll-result-icon">💌</span>
+          <div class="quiz-result-title" id="ll-result-title"></div>
+          <p class="quiz-result-desc" id="ll-result-desc"></p>
+          <button class="quiz-restart">🔄 Tekrar dene</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- GAMES — Netflix-style cards -->
 <section class="section-sm">
   <div class="container">
@@ -200,91 +298,6 @@
           <span class="game-card-cta">Oyna →</span>
         </div>
       </a>
-    </div>
-  </div>
-</section>
-
-<!-- ZODIAC + LOVE LANGUAGE -->
-<section class="section">
-  <div class="container">
-    <div class="section-header center">
-      <span class="section-label">Testler</span>
-      <h2>Kendinizi Keşfedin</h2>
-      <p>Burç uyumu ve aşk dili — birbirinizi daha iyi anlayın</p>
-    </div>
-    <div class="bento bento-2">
-
-      <!-- ZODIAC -->
-      <div class="zodiac-section">
-        <span class="section-label" style="display:inline-block;margin-bottom:.6rem">✨ Burç Uyumu</span>
-        <h3 style="font-family:'Outfit',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;margin:.5rem 0 .3rem">İkiniz Ne Kadar Uyumlusunuz?</h3>
-        <p style="color:rgba(255,255,255,.42);font-size:.87rem">Burçlarınızı seçin, anında öğrenin</p>
-        <div class="zodiac-grid">
-          <select class="zodiac-select" id="zodiac-sel-1">
-            <option value="">Senin burcun</option>
-            <option value="koc">♈ Koç</option>
-            <option value="boga">♉ Boğa</option>
-            <option value="ikizler">♊ İkizler</option>
-            <option value="yengec">♋ Yengeç</option>
-            <option value="aslan">♌ Aslan</option>
-            <option value="basak">♍ Başak</option>
-            <option value="terazi">♎ Terazi</option>
-            <option value="akrep">♏ Akrep</option>
-            <option value="yay">♐ Yay</option>
-            <option value="oglak">♑ Oğlak</option>
-            <option value="kova">♒ Kova</option>
-            <option value="balik">♓ Balık</option>
-          </select>
-          <span class="zodiac-sep">♥</span>
-          <select class="zodiac-select" id="zodiac-sel-2">
-            <option value="">Partnerinin burcu</option>
-            <option value="koc">♈ Koç</option>
-            <option value="boga">♉ Boğa</option>
-            <option value="ikizler">♊ İkizler</option>
-            <option value="yengec">♋ Yengeç</option>
-            <option value="aslan">♌ Aslan</option>
-            <option value="basak">♍ Başak</option>
-            <option value="terazi">♎ Terazi</option>
-            <option value="akrep">♏ Akrep</option>
-            <option value="yay">♐ Yay</option>
-            <option value="oglak">♑ Oğlak</option>
-            <option value="kova">♒ Kova</option>
-            <option value="balik">♓ Balık</option>
-          </select>
-        </div>
-        <button class="btn btn-primary" id="zodiac-btn" style="margin:0 auto">✨ Uyumu Hesapla</button>
-        <div class="zodiac-result" id="zodiac-result">
-          <span class="zodiac-score" id="zodiac-score">0%</span>
-          <div class="zodiac-hearts" id="zodiac-hearts"></div>
-          <div class="zodiac-lbl" id="zodiac-lbl"></div>
-          <p class="zodiac-desc" id="zodiac-desc"></p>
-        </div>
-      </div>
-
-      <!-- LOVE LANGUAGE QUIZ -->
-      <div class="quiz-section">
-        <span class="section-label" style="display:inline-block;margin-bottom:.6rem">💌 Test</span>
-        <h3 style="font-family:'Outfit',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;margin:.5rem 0 .3rem">Aşk Dili Testim</h3>
-        <p style="color:rgba(255,255,255,.42);font-size:.87rem;margin-bottom:1.2rem">5 soruda senin aşk dilini bulalım</p>
-        <div class="quiz-progress">
-          <div class="quiz-dot active"></div>
-          <div class="quiz-dot"></div>
-          <div class="quiz-dot"></div>
-          <div class="quiz-dot"></div>
-          <div class="quiz-dot"></div>
-        </div>
-        <div id="ll-quiz-wrap">
-          <div class="quiz-q" id="ll-question">Yükleniyor...</div>
-          <div class="quiz-options" id="ll-options"></div>
-        </div>
-        <div class="quiz-result" id="ll-result">
-          <span class="quiz-result-icon" id="ll-result-icon">💌</span>
-          <div class="quiz-result-title" id="ll-result-title"></div>
-          <p class="quiz-result-desc" id="ll-result-desc"></p>
-          <button class="quiz-restart">🔄 Tekrar dene</button>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
